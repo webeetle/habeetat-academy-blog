@@ -26,6 +26,8 @@ Ogni branch deriva dalla precedente. Quando una branch cambia, la si unisce (mer
 
 Le schede in `docs/moduli` sono una **prima proposta**, ricavata dal Figma: ogni docente le adatta al proprio programma.
 
+**Le soluzioni di riferimento di tutti i moduli sono già pronte**, una branch dopo l'altra fino a `completo`. Ogni docente le rivede, le adatta alle proprie lezioni (con nuovi commit sulla branch giusta, poi `scripts/propaga.sh`) e pubblica la branch secondo il calendario qui sotto.
+
 Esempio: il docente di JavaScript scrive la soluzione del suo modulo sulla branch del modulo successivo.
 
 ```bash

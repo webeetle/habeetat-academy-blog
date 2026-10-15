@@ -53,6 +53,31 @@ Tutti i dettagli (la prima volta, cosa fare se Git si lamenta, come confrontare 
 
 Su `main` ci sono solo la documentazione e gli asset: le cartelle si riempiono modulo dopo modulo.
 
+## Provare il blog finito
+
+La branch `completo` contiene il risultato di tutti i moduli. Serve Node.js 24.
+
+```bash
+git switch completo
+
+# terminale 1: il backend, che serve anche il frontend HTML e JS → http://localhost:3000
+cd backend
+npm install
+npm run db:reset
+npm run dev
+
+# terminale 2: il frontend React → http://localhost:5173
+cd frontend-react
+npm install
+npm run dev
+
+# tutti i test (backend e frontend si avviano da soli)
+cd tests
+npm install
+npx playwright install chromium
+npm test
+```
+
 ## Per i docenti
 
 - [docs/per-docenti.md](docs/per-docenti.md): come preparare la propria branch, pubblicarla e correggere un errore in un modulo già pubblicato.
