@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuovo articolo | Habeetat Academy</title>
+  <title>Editor | Habeetat Academy</title>
   <link rel="icon" href="assets/img/logo/habeetat-simbolo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
@@ -67,38 +67,30 @@
           <img class="button__icon" src="assets/icons/indietro.svg" alt="">
           Indietro
         </a>
+        <p class="save-status" id="save-status" role="status">Nuovo articolo</p>
         <div class="toolbar__group">
           <button class="button" type="submit" form="editor-form">
             <img class="button__icon" src="assets/icons/modifica-bianca.svg" alt="">
             Salva
           </button>
-          <button class="button button--outline" type="button">Pubblica</button>
-          <button class="button button--danger" type="button">Elimina</button>
+          <button class="button button--outline" id="status-button" type="button">Pubblica</button>
+          <button class="button button--danger" id="delete-button" type="button">Elimina</button>
         </div>
       </header>
 
       <main class="main">
-        <form class="editor" id="editor-form">
+        <form class="editor" id="editor-form" novalidate>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
           <div class="editor-meta">
             <label class="form-field">
               Categoria
-              <select class="field" name="category">
-                <option value="git-bash">Git &amp; Bash</option>
-                <option value="html-css">HTML &amp; CSS</option>
-                <option value="javascript">JavaScript</option>
-                <option value="database-sql">Database &amp; SQL</option>
-                <option value="nodejs">Node.js</option>
-                <option value="react">React</option>
-                <option value="ui-ux">UI/UX</option>
-                <option value="testing">Testing</option>
-                <option value="human-skills">Human Skills</option>
-                <option value="generale" selected>Generale (default)</option>
-              </select>
+              <select class="field" name="category"></select>
             </label>
             <label class="form-field">
               Stato
               <select class="field" name="status">
-                <option value="draft" selected>Bozza</option>
+                <option value="draft">Bozza</option>
                 <option value="published">Pubblicato</option>
                 <option value="archived">Archiviato</option>
               </select>
@@ -106,22 +98,24 @@
           </div>
 
           <section class="panel panel--compact" aria-label="Copertina e titolo">
-            <label class="dropzone">
-              + Inserisci immagine
-              <input class="visually-hidden" type="file" name="cover" accept="image/jpeg, image/png, image/webp">
-            </label>
+            <input class="visually-hidden" id="cover-input" type="file" name="cover" accept="image/jpeg, image/png, image/webp">
+            <label class="dropzone" id="dropzone" for="cover-input">+ Inserisci immagine</label>
+            <div class="cover-preview" id="cover-preview" hidden></div>
 
             <div class="editor-tags">
-              <button class="badge badge--button" type="button" aria-label="Aggiungi un tag">+</button>
+              <ul class="badge-list" id="tag-list"></ul>
+              <button class="badge badge--button" id="add-tag" type="button" aria-label="Aggiungi un tag">+</button>
+              <input class="badge-input" id="tag-input" type="text" list="tag-suggestions" placeholder="Nuovo tag" aria-label="Nuovo tag" hidden>
+              <datalist id="tag-suggestions"></datalist>
             </div>
 
             <label class="visually-hidden" for="editor-title">Titolo</label>
-            <input class="editor-title" id="editor-title" type="text" name="title" placeholder="Inserisci titolo" required>
+            <input class="editor-title" id="editor-title" type="text" name="title" placeholder="Inserisci titolo" maxlength="120" required>
 
             <label class="visually-hidden" for="editor-excerpt">Estratto</label>
-            <textarea class="editor-excerpt" id="editor-excerpt" name="excerpt" rows="2" placeholder="Scrivi in una o due frasi di cosa parla l'articolo"></textarea>
+            <textarea class="editor-excerpt" id="editor-excerpt" name="excerpt" rows="1" placeholder="Scrivi in una o due frasi di cosa parla l'articolo"></textarea>
 
-            <p class="post-meta">18 settembre 2026</p>
+            <p class="post-meta" id="post-date"></p>
           </section>
 
           <section class="panel" aria-label="Testo dell'articolo">
@@ -160,5 +154,6 @@
       </footer>
     </div>
   </div>
+  <script type="module" src="js/pages/editor.js"></script>
 </body>
 </html>
