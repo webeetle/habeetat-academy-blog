@@ -69,6 +69,11 @@ textarea {
   outline-offset: 2px;
 }
 
+/* L'attributo hidden vince sempre, anche sugli elementi con un display impostato */
+[hidden] {
+  display: none !important;
+}
+
 /* Testo letto dagli screen reader ma nascosto alla vista */
 .visually-hidden {
   position: absolute;
@@ -781,6 +786,38 @@ select.field {
 }
 
 
+/* ---------- Messaggi ---------- */
+
+.empty-state,
+.error-message {
+  padding: var(--spacing-lg);
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.error-message,
+.form-error {
+  color: var(--destructive);
+}
+
+.form-error {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--destructive) 10%, var(--background));
+  font-weight: 500;
+}
+
+.text-link {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Il riquadro grigio al posto di un'immagine che manca */
+.image-placeholder {
+  background: var(--muted);
+}
+
+
 /* ==========================================================================
    4. Home
    ========================================================================== */
@@ -1255,6 +1292,22 @@ select.field {
 
 .badge--button:hover {
   background: var(--border);
+}
+
+.badge-input {
+  width: 160px;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--card);
+  font-size: var(--text-xs);
+}
+
+.cover-preview__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* Titolo ed estratto si scrivono direttamente nella pagina: niente bordi */
