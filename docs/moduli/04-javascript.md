@@ -1,6 +1,6 @@
 # Modulo 04 — JavaScript
 
-> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni.
+> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni. La soluzione di riferimento è già pronta nella branch indicata qui sotto.
 
 |                   |                                                          |
 |-------------------|----------------------------------------------------------|

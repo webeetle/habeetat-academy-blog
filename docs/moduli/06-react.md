@@ -1,6 +1,6 @@
 # Modulo 06 — React
 
-> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni.
+> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni. La soluzione di riferimento è già pronta nella branch indicata qui sotto.
 
 |                   |                                                         |
 |-------------------|---------------------------------------------------------|
@@ -22,7 +22,7 @@ Riscrivere il frontend in **React**, a componenti, usando le stesse API del modu
 ### Base
 
 - [ ] Crea il progetto: `npm create vite@latest frontend-react -- --template react`.
-- [ ] In `vite.config.js`, inoltra (*proxy*) `/api` e `/assets` a Express: il frontend React usa il backend del modulo 05.
+- [ ] In `vite.config.js`, inoltra (*proxy*) `/api`, `/uploads` e `/assets` a Express: il frontend React usa il backend del modulo 05.
 - [ ] Routing con React Router: `/`, `/articoli/:slug`, `/gestione`, `/gestione/nuovo`, `/gestione/:slug`.
 - [ ] Layout comune (`Sidebar`, `Footer`) e i componenti del design system: `Button`, `Badge`, `Panel`, `PostCard`, `TopicTile`, `ListTile`. Riusa `tokens.css` e il CSS del modulo 02.
 - [ ] Home e Articolo: dati caricati con `useEffect` e `fetch`, gestendo caricamento ed errori.
