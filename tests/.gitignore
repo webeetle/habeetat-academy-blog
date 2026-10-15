@@ -1,0 +1,5 @@
+# File generati dai test
+.features-gen/
+.uploads/
+test-results/
+playwright-report/
