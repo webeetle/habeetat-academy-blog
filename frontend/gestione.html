@@ -82,16 +82,6 @@
             <label class="visually-hidden" for="admin-category">Categoria</label>
             <select class="field" id="admin-category">
               <option value="">Tutte le categorie</option>
-              <option value="git-bash">Git &amp; Bash</option>
-              <option value="html-css">HTML &amp; CSS</option>
-              <option value="javascript">JavaScript</option>
-              <option value="database-sql">Database &amp; SQL</option>
-              <option value="nodejs">Node.js</option>
-              <option value="react">React</option>
-              <option value="ui-ux">UI/UX</option>
-              <option value="testing">Testing</option>
-              <option value="human-skills">Human Skills</option>
-              <option value="generale">Generale</option>
             </select>
 
             <label class="visually-hidden" for="admin-status">Stato</label>
@@ -122,110 +112,14 @@
                   <th scope="col">Azioni</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <div class="table__title">Lean UX Discovery: dare un nome alla scoperta</div>
-                    <div class="table__category">UI/UX</div>
-                  </td>
-                  <td><span class="status status--published">Pubblicato</span></td>
-                  <td class="table__date">17 set 2026</td>
-                  <td>
-                    <div class="actions">
-                      <a class="action" href="editor.html">Modifica</a>
-                      <button class="action" type="button">Archivia</button>
-                      <button class="action action--danger" type="button">Elimina</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="table__title">Come si conclude il percorso?</div>
-                    <div class="table__category">Generale</div>
-                  </td>
-                  <td><span class="status status--published">Pubblicato</span></td>
-                  <td class="table__date">16 set 2026</td>
-                  <td>
-                    <div class="actions">
-                      <a class="action" href="editor.html">Modifica</a>
-                      <button class="action" type="button">Archivia</button>
-                      <button class="action action--danger" type="button">Elimina</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="table__title">Guida rapida a Git &amp; Bash</div>
-                    <div class="table__category">Git &amp; Bash</div>
-                  </td>
-                  <td><span class="status status--draft">Bozza</span></td>
-                  <td class="table__date">15 set 2026</td>
-                  <td>
-                    <div class="actions">
-                      <a class="action" href="editor.html">Modifica</a>
-                      <button class="action" type="button">Pubblica</button>
-                      <button class="action action--danger" type="button">Elimina</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="table__title">Setup ambiente JavaScript moderno</div>
-                    <div class="table__category">JavaScript</div>
-                  </td>
-                  <td><span class="status status--draft">Bozza</span></td>
-                  <td class="table__date">14 set 2026</td>
-                  <td>
-                    <div class="actions">
-                      <a class="action" href="editor.html">Modifica</a>
-                      <button class="action" type="button">Pubblica</button>
-                      <button class="action action--danger" type="button">Elimina</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="table__title">Retrospettiva 3a edizione</div>
-                    <div class="table__category">Generale</div>
-                  </td>
-                  <td><span class="status status--archived">Archiviato</span></td>
-                  <td class="table__date">1 ago 2026</td>
-                  <td>
-                    <div class="actions">
-                      <a class="action" href="editor.html">Modifica</a>
-                      <button class="action action--danger" type="button">Elimina</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="table__title">Checklist onboarding studenti</div>
-                    <div class="table__category">Human Skills</div>
-                  </td>
-                  <td><span class="status status--published">Pubblicato</span></td>
-                  <td class="table__date">28 lug 2026</td>
-                  <td>
-                    <div class="actions">
-                      <a class="action" href="editor.html">Modifica</a>
-                      <button class="action" type="button">Archivia</button>
-                      <button class="action action--danger" type="button">Elimina</button>
-                    </div>
-                  </td>
-                </tr>
+              <tbody id="posts-table">
               </tbody>
             </table>
           </div>
 
           <nav class="pagination" aria-label="Pagine della tabella">
-            <p>Mostrando 6 di 24 post</p>
-            <ul class="pagination__pages">
-              <li><button class="page-button" type="button" aria-label="Pagina precedente" disabled>‹</button></li>
-              <li><button class="page-button" type="button" aria-current="page">1</button></li>
-              <li><button class="page-button" type="button">2</button></li>
-              <li><button class="page-button" type="button">3</button></li>
-              <li><button class="page-button" type="button">4</button></li>
-              <li><button class="page-button" type="button" aria-label="Pagina successiva">›</button></li>
-            </ul>
+            <p id="pagination-summary"></p>
+            <ul class="pagination__pages" id="pagination-pages"></ul>
           </nav>
         </div>
       </main>
@@ -259,5 +153,6 @@
       </footer>
     </div>
   </div>
+  <script type="module" src="js/pages/gestione.js"></script>
 </body>
 </html>
