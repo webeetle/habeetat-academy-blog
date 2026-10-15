@@ -1,6 +1,6 @@
 # Modulo 05 — Node.js
 
-> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni.
+> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni. La soluzione di riferimento è già pronta nella branch indicata qui sotto.
 
 |                   |                                                                   |
 |-------------------|-------------------------------------------------------------------|
@@ -34,7 +34,7 @@ Il modulo è diviso dalle vacanze di Natale. Una possibile divisione: a dicembre
 
 ### Bonus
 
-- [ ] Caricamento dell'immagine di copertina (`multer`), salvata in `backend/uploads/`.
+- [ ] Caricamento dell'immagine di copertina (`POST /api/uploads`), salvata in `backend/uploads/`. Si può fare con `express.raw`, senza librerie in più.
 - [ ] "L'articolo in un minuto" generato dall'API di un modello di intelligenza artificiale, con la chiave salvata in un file `.env`.
 - [ ] Protezione delle API di scrittura con una password letta da `.env`.
 - [ ] Un middleware scritto da te che registra ogni richiesta (metodo, URL, tempo di risposta).

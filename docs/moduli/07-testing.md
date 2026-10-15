@@ -1,6 +1,6 @@
 # Modulo 07 — Testing
 
-> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni.
+> **Proposta da validare con il docente.** I task sono ricavati dal Figma e dal programma dell'Academy: il docente li adatta alle proprie lezioni. La soluzione di riferimento è già pronta nella branch indicata qui sotto.
 
 |                   |                                    |
 |-------------------|------------------------------------|
@@ -25,7 +25,7 @@ Verificare che il blog funzioni: piano di test, scenari in **Gherkin** e primi t
 - [ ] Casi di test manuali per le funzionalità principali, partendo dai criteri "È fatto quando" dei moduli precedenti.
 - [ ] Segnalazione dei bug trovati come issue su GitHub: passi per riprodurre, risultato atteso, risultato ottenuto.
 - [ ] Scenari Gherkin in italiano in `tests/features/`: ricerca nell'archivio, filtro per tag, lettura di un articolo, creazione e pubblicazione, archiviazione, eliminazione.
-- [ ] Alcuni scenari automatizzati con Playwright sul frontend React.
+- [ ] Alcuni scenari automatizzati con Playwright sul frontend React (proposta: [playwright-bdd](https://vitalets.github.io/playwright-bdd/), che esegue direttamente i file `.feature`).
 
 Esempio di scenario:
 
@@ -48,7 +48,7 @@ Funzionalità: Archivio del blog
 
 ## È fatto quando
 
-- Con backend e frontend avviati, `npm test` in `tests/` gira senza errori.
+- `npm test` in `tests/` gira senza errori (Playwright avvia da solo backend e frontend).
 - Ci sono almeno 5 scenari Gherkin, e almeno 3 sono automatizzati.
 
 ## E dopo?
