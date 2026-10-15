@@ -1,0 +1,5 @@
+# Fine riga sempre LF, anche su Windows: diff puliti per tutta la classe
+* text=auto eol=lf
+
+*.jpg binary
+*.png binary

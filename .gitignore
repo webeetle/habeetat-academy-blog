@@ -1,0 +1,27 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor: si condividono solo le estensioni consigliate
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Segreti: chiavi API e password non vanno mai su Git
+.env
+
+# Database generati in locale: si ricreano dagli script SQL
+*.db
+*.sqlite
+
+# File generati da build e test
+dist/
+test-results/
+playwright-report/
+
+# Immagini caricate dall'editor
+backend/uploads/
