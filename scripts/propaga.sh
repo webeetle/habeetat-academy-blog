@@ -25,7 +25,7 @@ CATENA=(
 
 partenza="${1:-main}"
 
-if [ -n "$(git status --porcelain)" ]; then
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "Ci sono modifiche non salvate: fai commit (o git stash) prima di propagare." >&2
   exit 1
 fi

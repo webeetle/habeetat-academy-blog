@@ -102,16 +102,18 @@ Esportati dal Figma e pronti in `frontend/assets/`:
 
 Le altre icone sono nella pagina "Icons" del Figma.
 
-## Domande aperte
+## Dove il design non decide: le scelte fatte
 
-Cose che il design non definisce. Le schede dei moduli contengono una proposta per ognuna.
+Cose che il Figma non definisce, e come le abbiamo risolte nella soluzione di riferimento.
 
-1. **Mobile e tablet** non sono disegnati. Proposta: bonus del modulo HTML & CSS, con la sidebar che diventa una barra in alto sotto i 900 px.
-2. **Link 01–05 della sidebar**: puntano al sito principale dell'Academy. Serve l'URL.
-3. **Login**: "Gestisci articoli" e "Scrivi" sono visibili a tutti. Proposta: nessun login, eventuale bonus nel modulo Node.js.
-4. **Testo dell'articolo nell'editor**: l'area è vuota, senza barra degli strumenti. Proposta: `textarea` in Markdown.
-5. **Ordinamento**: si vede solo "Più recenti". Proposta: Più recenti, Meno recenti, Titolo A–Z.
-6. **Stati vuoti, errori, caricamento, pagina non trovata**: non disegnati.
-7. **"In evidenza"**: come si sceglie? Proposta: un campo `featured` sull'articolo, uno solo alla volta.
-8. **Categoria e tag**: proposta: ogni articolo ha 1 categoria (i topic) e più tag (i filtri dell'archivio).
-9. **Bordo sfumato di "L'articolo in un minuto"**: i colori del gradiente vanno letti dal Figma in Dev Mode.
+1. **Mobile e tablet** non sono disegnati: sotto i 900 px la sidebar diventa una fascia in alto con le card scorrevoli (bonus del modulo HTML & CSS).
+2. **Link 01–05 della sidebar**: portano alle sezioni del sito dell'Academy, <https://habeetat-academy.webeetle.com>; "Unisciti a noi" porta alla pagina di candidatura.
+3. **Login**: nessuno. "Gestisci articoli" e "Scrivi" sono visibili a tutti, come nel design.
+4. **Testo dell'articolo nell'editor**: una `textarea` in Markdown.
+5. **Ordinamento**: Più recenti, Meno recenti, Titolo A–Z.
+6. **Stati vuoti, errori, pagina non trovata**: messaggi semplici con gli stili del design system (`.empty-state`, `.error-message`).
+7. **"In evidenza"**: il campo `featured` dell'articolo, uno solo alla volta.
+8. **Categoria e tag**: ogni articolo ha 1 categoria (i topic) e più tag (i filtri dell'archivio). Cliccando un topic si filtra l'archivio per categoria.
+9. **Bordo sfumato di "L'articolo in un minuto"**: gradiente verticale rosa → azzurro → verde acqua → giallo, con i colori del brand.
+10. **"Preferenze cookie"** nel footer: tolto, il blog non usa cookie.
+11. **Titoli delle card**: nel Figma "Titolo" è a 30 px, ma con titoli veri la card diventerebbe altissima; usiamo 20 px.
