@@ -9,6 +9,255 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="logo" href="https://habeetat-academy.webeetle.com/">
+        <span class="logo__images">
+          <img class="logo__mark" src="assets/img/logo/habeetat-simbolo.svg" alt="">
+          <img class="logo__wordmark" src="assets/img/logo/habeetat-academy-scritta.svg" alt="Habeetat Academy">
+        </span>
+        <span class="logo__by">by weBeetle</span>
+      </a>
 
+      <nav class="nav" aria-label="Sezioni di Habeetat Academy">
+        <a class="nav-link" href="https://habeetat-academy.webeetle.com/#cosa-facciamo">
+          <span>01</span>
+          <span class="nav-link__label">Cos'è</span>
+        </a>
+        <a class="nav-link nav-link--tertiary" href="https://habeetat-academy.webeetle.com/#a-chi-si-rivolge">
+          <span>02</span>
+          <span class="nav-link__label">A chi si rivolge</span>
+        </a>
+        <a class="nav-link nav-link--amber" href="https://habeetat-academy.webeetle.com/#il-formato">
+          <span>03</span>
+          <span class="nav-link__label">Il format</span>
+        </a>
+        <a class="nav-link nav-link--secondary" href="https://habeetat-academy.webeetle.com/#cosa-imparerai">
+          <span>04</span>
+          <span class="nav-link__label">Cosa imparerai</span>
+        </a>
+        <a class="nav-link" href="https://habeetat-academy.webeetle.com/#come-partecipare">
+          <span>05</span>
+          <span class="nav-link__label">Come partecipare</span>
+        </a>
+        <a class="nav-link nav-link--tertiary nav-link--active" href="index.html" aria-current="true">
+          <span>06</span>
+          <span class="nav-link__label">Blog</span>
+        </a>
+      </nav>
+
+      <a class="cta-button" href="https://habeetat-academy.webeetle.com/candidatura">Unisciti a noi</a>
+
+      <div class="social">
+        <a class="social__link" href="https://www.instagram.com/webeetle/" target="_blank" rel="noreferrer" aria-label="Instagram">
+          <img src="assets/icons/instagram.svg" alt="">
+        </a>
+        <a class="social__link" href="https://it-it.facebook.com/webeetle/" target="_blank" rel="noreferrer" aria-label="Facebook">
+          <img src="assets/icons/facebook.svg" alt="">
+        </a>
+        <a class="social__link" href="https://it.linkedin.com/company/webeetle-s.r.l." target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <img src="assets/icons/linkedin.svg" alt="">
+        </a>
+      </div>
+    </aside>
+
+    <div class="page">
+      <header class="toolbar">
+        <a class="button button--outline" href="index.html">
+          <img class="button__icon" src="assets/icons/indietro.svg" alt="">
+          Indietro
+        </a>
+        <a class="button" href="editor.html">+ Nuovo post</a>
+      </header>
+
+      <main class="main">
+        <div>
+          <h1 class="page-title page-title--md">Gestione post</h1>
+          <p class="admin-subtitle">Crea, modifica, pubblica, archivia o elimina i post del blog, indipendentemente dal loro stato.</p>
+
+          <div class="admin-filters" role="search">
+            <label class="visually-hidden" for="admin-search">Cerca per titolo</label>
+            <input class="field field--search" id="admin-search" type="search" placeholder="Cerca per titolo...">
+
+            <label class="visually-hidden" for="admin-category">Categoria</label>
+            <select class="field" id="admin-category">
+              <option value="">Tutte le categorie</option>
+              <option value="git-bash">Git &amp; Bash</option>
+              <option value="html-css">HTML &amp; CSS</option>
+              <option value="javascript">JavaScript</option>
+              <option value="database-sql">Database &amp; SQL</option>
+              <option value="nodejs">Node.js</option>
+              <option value="react">React</option>
+              <option value="ui-ux">UI/UX</option>
+              <option value="testing">Testing</option>
+              <option value="human-skills">Human Skills</option>
+              <option value="generale">Generale</option>
+            </select>
+
+            <label class="visually-hidden" for="admin-status">Stato</label>
+            <select class="field" id="admin-status">
+              <option value="all">Tutti gli stati</option>
+              <option value="published">Pubblicato</option>
+              <option value="draft">Bozza</option>
+              <option value="archived">Archiviato</option>
+            </select>
+
+            <label class="visually-hidden" for="admin-sort">Ordina</label>
+            <select class="field" id="admin-sort">
+              <option value="recent">Più recenti</option>
+              <option value="oldest">Meno recenti</option>
+              <option value="title">Titolo A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="table__col-title" scope="col">Titolo</th>
+                  <th class="table__col-status" scope="col">Stato</th>
+                  <th class="table__col-date" scope="col">Data</th>
+                  <th scope="col">Azioni</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="table__title">Lean UX Discovery: dare un nome alla scoperta</div>
+                    <div class="table__category">UI/UX</div>
+                  </td>
+                  <td><span class="status status--published">Pubblicato</span></td>
+                  <td class="table__date">17 set 2026</td>
+                  <td>
+                    <div class="actions">
+                      <a class="action" href="editor.html">Modifica</a>
+                      <button class="action" type="button">Archivia</button>
+                      <button class="action action--danger" type="button">Elimina</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table__title">Come si conclude il percorso?</div>
+                    <div class="table__category">Generale</div>
+                  </td>
+                  <td><span class="status status--published">Pubblicato</span></td>
+                  <td class="table__date">16 set 2026</td>
+                  <td>
+                    <div class="actions">
+                      <a class="action" href="editor.html">Modifica</a>
+                      <button class="action" type="button">Archivia</button>
+                      <button class="action action--danger" type="button">Elimina</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table__title">Guida rapida a Git &amp; Bash</div>
+                    <div class="table__category">Git &amp; Bash</div>
+                  </td>
+                  <td><span class="status status--draft">Bozza</span></td>
+                  <td class="table__date">15 set 2026</td>
+                  <td>
+                    <div class="actions">
+                      <a class="action" href="editor.html">Modifica</a>
+                      <button class="action" type="button">Pubblica</button>
+                      <button class="action action--danger" type="button">Elimina</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table__title">Setup ambiente JavaScript moderno</div>
+                    <div class="table__category">JavaScript</div>
+                  </td>
+                  <td><span class="status status--draft">Bozza</span></td>
+                  <td class="table__date">14 set 2026</td>
+                  <td>
+                    <div class="actions">
+                      <a class="action" href="editor.html">Modifica</a>
+                      <button class="action" type="button">Pubblica</button>
+                      <button class="action action--danger" type="button">Elimina</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table__title">Retrospettiva 3a edizione</div>
+                    <div class="table__category">Generale</div>
+                  </td>
+                  <td><span class="status status--archived">Archiviato</span></td>
+                  <td class="table__date">1 ago 2026</td>
+                  <td>
+                    <div class="actions">
+                      <a class="action" href="editor.html">Modifica</a>
+                      <button class="action action--danger" type="button">Elimina</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="table__title">Checklist onboarding studenti</div>
+                    <div class="table__category">Human Skills</div>
+                  </td>
+                  <td><span class="status status--published">Pubblicato</span></td>
+                  <td class="table__date">28 lug 2026</td>
+                  <td>
+                    <div class="actions">
+                      <a class="action" href="editor.html">Modifica</a>
+                      <button class="action" type="button">Archivia</button>
+                      <button class="action action--danger" type="button">Elimina</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="pagination" aria-label="Pagine della tabella">
+            <p>Mostrando 6 di 24 post</p>
+            <ul class="pagination__pages">
+              <li><button class="page-button" type="button" aria-label="Pagina precedente" disabled>‹</button></li>
+              <li><button class="page-button" type="button" aria-current="page">1</button></li>
+              <li><button class="page-button" type="button">2</button></li>
+              <li><button class="page-button" type="button">3</button></li>
+              <li><button class="page-button" type="button">4</button></li>
+              <li><button class="page-button" type="button" aria-label="Pagina successiva">›</button></li>
+            </ul>
+          </nav>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <p class="footer__title">Habeetat Academy</p>
+            <p class="footer__text">Il percorso gratuito di weBeetle per scoprire come si progetta e sviluppa software in un'azienda.</p>
+          </div>
+          <div class="footer__contacts">
+            <a href="https://webeetle.com/" target="_blank" rel="noreferrer">
+              <img class="footer__logo" src="assets/img/logo/webeetle-bianco.png" alt="weBeetle">
+            </a>
+            <a class="footer__link" href="mailto:info@webeetle.com">info@webeetle.com</a>
+            <a class="footer__link" href="https://maps.app.goo.gl/dJq2m4mAHdHfjmcv5" target="_blank" rel="noreferrer">Via Semetelle 26, Angri (SA) - Italy</a>
+          </div>
+          <div class="footer__links">
+            <a class="footer__link" href="https://www.instagram.com/webeetle/" target="_blank" rel="noreferrer">Instagram</a>
+            <a class="footer__link" href="https://it-it.facebook.com/webeetle/" target="_blank" rel="noreferrer">Facebook</a>
+            <a class="footer__link" href="https://it.linkedin.com/company/webeetle-s.r.l." target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__credits">Crafted with ❤️ by <a href="https://webeetle.com/" target="_blank" rel="noreferrer">weBeetle</a>.</p>
+          <div class="footer__links">
+            <a class="footer__link" href="https://webeetle.com/assets/allegati/privacy/WEBEETLE_privacy_policy_2025.docx.pdf" target="_blank" rel="noreferrer">Privacy Policy</a>
+            <a class="footer__link" href="https://habeetat-academy.webeetle.com/cookie-policy" target="_blank" rel="noreferrer">Cookie Policy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
 </body>
 </html>
