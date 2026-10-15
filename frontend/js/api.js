@@ -145,7 +145,8 @@ function findCategory(slug = "generale") {
 
 /** Trasforma una lista di nomi in tag, creando quelli che non esistono ancora. */
 function resolveTags(db, names = []) {
-  return [...new Set(names.map((name) => name.trim()).filter(Boolean))].map((name) => {
+  const valid = names.map((name) => name.trim()).filter((name) => slugify(name)); // niente tag vuoti o di soli simboli
+  return [...new Set(valid)].map((name) => {
     const slug = slugify(name);
     let tag = db.tags.find((t) => t.slug === slug);
     if (!tag) {
