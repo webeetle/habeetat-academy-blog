@@ -1,0 +1,37 @@
+# Bonus del modulo Testing: a ogni push GitHub esegue tutti i test del blog.
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Installa le dipendenze
+        run: |
+          npm ci --prefix backend
+          npm ci --prefix frontend-react
+          npm ci --prefix tests
+
+      - name: Installa il browser per Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: tests
+
+      - name: Esegui i test
+        run: npm test
+        working-directory: tests
+
+      - name: Salva il report di Playwright
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: tests/playwright-report
