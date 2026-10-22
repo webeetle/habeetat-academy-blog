@@ -1,6 +1,6 @@
 # Database del blog
 
-Il database è **SQLite**: un unico file, `blog.db`, che non va nel repository. Ognuno lo crea sul proprio computer partendo dagli script SQL.
+Il database è **MySQL 8.4** e si chiama `blog`. Ognuno lo crea sul proprio computer partendo dagli script SQL.
 
 | File          | Contenuto                                                      |
 |---------------|----------------------------------------------------------------|
@@ -8,24 +8,37 @@ Il database è **SQLite**: un unico file, `blog.db`, che non va nel repository. 
 | `seed.sql`    | i dati di esempio: 10 categorie, 15 tag, 24 articoli           |
 | `queries.sql` | una query per ogni pezzo del design, più i bonus               |
 
+## Installare MySQL
+
+Serve **MySQL Community Server 8.4 LTS**:
+
+- **Windows**: l'installer da <https://dev.mysql.com/downloads/installer/>. Durante l'installazione scegli la password dell'utente `root` e annotala.
+- **macOS**: `brew install mysql@8.4`, poi `brew services start mysql@8.4`. L'utente `root` non ha password.
+- **Linux**: `sudo apt install mysql-server`.
+
+Per controllare che funzioni: `mysql -u root -p -e "SELECT VERSION()"` (se `root` non ha password, togli `-p`).
+
 ## Creare il database
 
 Dalla cartella principale del progetto:
 
 ```bash
-sqlite3 database/blog.db < database/schema.sql
-sqlite3 database/blog.db < database/seed.sql
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS blog"
+mysql -u root -p blog < database/schema.sql
+mysql -u root -p blog < database/seed.sql
 ```
 
-Per ripartire da zero basta rilanciare i due comandi: `schema.sql` cancella e ricrea le tabelle.
+Per ripartire da zero basta rilanciare gli ultimi due comandi: `schema.sql` cancella e ricrea le tabelle.
+
+Su Windows, in PowerShell il simbolo `<` non funziona: usa il **Prompt dei comandi** (cmd) o Git Bash, oppure entra in mysql e usa `source`: `mysql -u root -p blog`, poi `source database/schema.sql;`.
 
 ## Eseguire le query
 
 ```bash
-sqlite3 -header -column database/blog.db < database/queries.sql
+mysql -u root -p --table blog < database/queries.sql
 ```
 
-Oppure apri `blog.db` in VS Code con l'estensione SQLite Viewer, o entra nel terminale di SQLite con `sqlite3 database/blog.db` e incolla le query una alla volta (`.quit` per uscire).
+Oppure entra nel terminale di MySQL con `mysql -u root -p blog` e incolla le query una alla volta (`exit` per uscire). Se preferisci un'interfaccia grafica: **MySQL Workbench**, oppure in VS Code l'estensione **SQLTools** con il driver MySQL.
 
 ## Diagramma E-R
 
@@ -36,36 +49,36 @@ erDiagram
     tags ||--o{ post_tags : "è su"
 
     categories {
-        INTEGER id PK
-        TEXT slug UK
-        TEXT name
-        TEXT description
-        INTEGER position
-        TEXT color
+        INT id PK
+        VARCHAR slug UK
+        VARCHAR name
+        VARCHAR description
+        INT position
+        VARCHAR color
     }
     posts {
-        INTEGER id PK
-        TEXT slug UK
-        TEXT title
+        INT id PK
+        VARCHAR slug UK
+        VARCHAR title
         TEXT excerpt
-        TEXT content
-        TEXT cover_image
-        INTEGER category_id FK
-        TEXT status
-        INTEGER featured
-        TEXT summary
-        TEXT published_at
-        TEXT created_at
-        TEXT updated_at
+        MEDIUMTEXT content
+        VARCHAR cover_image
+        INT category_id FK
+        VARCHAR status
+        BOOLEAN featured
+        JSON summary
+        DATETIME published_at
+        DATETIME created_at
+        DATETIME updated_at
     }
     tags {
-        INTEGER id PK
-        TEXT slug UK
-        TEXT name
+        INT id PK
+        VARCHAR slug UK
+        VARCHAR name
     }
     post_tags {
-        INTEGER post_id PK, FK
-        INTEGER tag_id PK, FK
+        INT post_id PK, FK
+        INT tag_id PK, FK
     }
 ```
 
@@ -81,7 +94,7 @@ erDiagram
 | tag (le pillole)                | `tags` + `post_tags`                                 |
 | topic (le card colorate)        | `categories`                                         |
 | Bozza / Pubblicato / Archiviato | `posts.status`: `draft`, `published`, `archived`     |
-| In evidenza                     | `posts.featured = 1`                                 |
+| In evidenza                     | `posts.featured = TRUE`                              |
 | L'articolo in un minuto         | `posts.summary`, un array JSON di frasi              |
 | data                            | `posts.published_at` (o `created_at` per le bozze)   |
 | tempo di lettura ("7 min")      | non si salva: si calcola dal testo                   |

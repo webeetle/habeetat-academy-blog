@@ -2,14 +2,13 @@
 -- Le query del blog: una per ogni pezzo del design.
 --
 -- Si possono eseguire tutte insieme:
---   sqlite3 -header -column database/blog.db < database/queries.sql
--- oppure una alla volta, copiandole nel terminale di sqlite3 o in SQLite Viewer.
+--   mysql -u root -p --table blog < database/queries.sql
+-- oppure una alla volta, copiandole nel terminale di mysql o in un client grafico
+-- (MySQL Workbench, o l'estensione SQLTools di VS Code).
 --
 -- I valori di esempio ('git', 'lean-ux-discovery', …) nel backend del modulo
 -- Node.js diventeranno parametri (?), scelti dall'utente.
 -- =============================================================================
-
-PRAGMA foreign_keys = ON;
 
 
 -- -----------------------------------------------------------------------------
@@ -29,7 +28,7 @@ LIMIT 1;
 SELECT p.slug,
        p.title,
        p.published_at,
-       group_concat(t.name, ', ') AS tags
+       GROUP_CONCAT(t.name SEPARATOR ', ') AS tags
 FROM posts AS p
 LEFT JOIN post_tags AS pt ON pt.post_id = p.id
 LEFT JOIN tags AS t ON t.id = pt.tag_id
@@ -63,7 +62,7 @@ ORDER BY c.position;
 SELECT p.slug, p.title, p.excerpt, p.published_at
 FROM posts AS p
 WHERE p.status = 'published'
-  AND p.title LIKE '%' || 'git' || '%'          -- LIKE in SQLite non distingue maiuscole e minuscole
+  AND p.title LIKE CONCAT('%', 'git', '%')      -- LIKE in MySQL non distingue maiuscole e minuscole
   AND p.id IN (
         SELECT pt.post_id
         FROM post_tags AS pt
@@ -78,7 +77,7 @@ LIMIT 6 OFFSET 0;
 SELECT count(*) AS total
 FROM posts AS p
 WHERE p.status = 'published'
-  AND p.title LIKE '%' || 'git' || '%'
+  AND p.title LIKE CONCAT('%', 'git', '%')
   AND p.id IN (
         SELECT pt.post_id
         FROM post_tags AS pt
@@ -97,7 +96,7 @@ SELECT p.id,
        p.published_at,
        p.summary,
        c.name AS category,
-       group_concat(t.name, ', ') AS tags
+       GROUP_CONCAT(t.name SEPARATOR ', ') AS tags
 FROM posts AS p
 JOIN categories AS c ON c.id = p.category_id
 LEFT JOIN post_tags AS pt ON pt.post_id = p.id
@@ -170,20 +169,20 @@ WHERE p.slug = 'il-mio-primo-articolo'
 -- 8c. Modifica: si aggiorna anche updated_at
 UPDATE posts
 SET title = 'Il mio primo articolo (rivisto)',
-    updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    updated_at = UTC_TIMESTAMP(3)
 WHERE slug = 'il-mio-primo-articolo';
 
 -- 8d. Pubblica: published_at si imposta solo la prima volta (coalesce)
 UPDATE posts
 SET status = 'published',
-    published_at = coalesce(published_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-    updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    published_at = coalesce(published_at, UTC_TIMESTAMP(3)),
+    updated_at = UTC_TIMESTAMP(3)
 WHERE slug = 'il-mio-primo-articolo';
 
 -- 8e. Archivia
 UPDATE posts
 SET status = 'archived',
-    updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+    updated_at = UTC_TIMESTAMP(3)
 WHERE slug = 'il-mio-primo-articolo';
 
 -- 8f. Elimina: le righe di post_tags spariscono da sole grazie a ON DELETE CASCADE
@@ -200,7 +199,7 @@ WHERE post_id NOT IN (SELECT id FROM posts);
 
 -- 9. Transazione: l'articolo e i suoi tag si salvano insieme, o non si salva niente.
 --    Se uno dei comandi fallisce, ROLLBACK annulla anche quelli già eseguiti.
-BEGIN TRANSACTION;
+START TRANSACTION;
 
 INSERT INTO posts (slug, title, category_id)
 VALUES ('bozza-con-tag', 'Una bozza con i tag', (SELECT id FROM categories WHERE slug = 'react'));
@@ -227,37 +226,40 @@ WHERE p.status = 'published';
 SELECT title, category_name FROM published_posts ORDER BY published_at DESC LIMIT 3;
 
 
--- 11. Piano di esecuzione: SQLite usa l'indice posts_status_date?
-EXPLAIN QUERY PLAN
+-- 11. Piano di esecuzione: MySQL usa l'indice posts_status_date? (colonna key)
+EXPLAIN
 SELECT slug FROM posts WHERE status = 'published' ORDER BY published_at DESC;
 
 
 -- 12. Tutti gli articoli in JSON, nella forma descritta in docs/architettura.md.
 --     È così che è stato creato frontend/js/data.js per il modulo JavaScript.
-SELECT json_group_array(json(post)) AS posts
+--     Le date diventano testi ISO 8601 ("2026-09-17T07:00:00.000Z"), come nelle API:
+--     DATE_FORMAT con %f scrive i microsecondi (6 cifre), LEFT(…, 23) tiene i millesimi.
+SELECT JSON_ARRAYAGG(post) AS posts
 FROM (
-  SELECT json_object(
+  SELECT JSON_OBJECT(
            'id', p.id,
            'slug', p.slug,
            'title', p.title,
            'excerpt', p.excerpt,
            'content', p.content,
            'coverImage', p.cover_image,
-           'category', json_object('id', c.id, 'slug', c.slug, 'name', c.name),
+           'category', JSON_OBJECT('id', c.id, 'slug', c.slug, 'name', c.name),
            'tags', (
-             SELECT json_group_array(json_object('id', t.id, 'slug', t.slug, 'name', t.name))
+             SELECT coalesce(JSON_ARRAYAGG(JSON_OBJECT('id', t.id, 'slug', t.slug, 'name', t.name)), JSON_ARRAY())
              FROM post_tags AS pt
              JOIN tags AS t ON t.id = pt.tag_id
              WHERE pt.post_id = p.id
            ),
            'status', p.status,
-           'featured', json(iif(p.featured, 'true', 'false')),
-           'summary', json(p.summary),
-           'publishedAt', p.published_at,
-           'createdAt', p.created_at,
-           'updatedAt', p.updated_at
+           'featured', p.featured = 1,   -- un confronto diventa un booleano JSON (true/false), non 1/0
+           'summary', p.summary,
+           'publishedAt', CONCAT(LEFT(DATE_FORMAT(p.published_at, '%Y-%m-%dT%H:%i:%s.%f'), 23), 'Z'),
+           'createdAt', CONCAT(LEFT(DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s.%f'), 23), 'Z'),
+           'updatedAt', CONCAT(LEFT(DATE_FORMAT(p.updated_at, '%Y-%m-%dT%H:%i:%s.%f'), 23), 'Z')
          ) AS post
   FROM posts AS p
   JOIN categories AS c ON c.id = p.category_id
   ORDER BY p.id
-);
+  LIMIT 1000   -- senza LIMIT MySQL può ignorare l'ORDER BY di una sottoquery
+) AS all_posts;
