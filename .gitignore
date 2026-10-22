@@ -14,10 +14,6 @@ npm-debug.log*
 # Segreti: chiavi API e password non vanno mai su Git
 .env
 
-# Database generati in locale: si ricreano dagli script SQL
-*.db
-*.sqlite
-
 # File generati da build e test
 dist/
 test-results/

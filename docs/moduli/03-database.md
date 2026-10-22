@@ -17,7 +17,9 @@ Le pagine statiche del blog (soluzione del modulo 02).
 
 Progettare il database del blog e scrivere **una query per ogni parte del design**.
 
-Proposta: **SQLite**. Il database è un singolo file, non serve installare un server; si usa da terminale (`sqlite3`) o da VS Code con l'estensione SQLite Viewer.
+Proposta: **MySQL 8.4** (LTS), con un database chiamato `blog`. Si usa da terminale (`mysql`) o con un client grafico: MySQL Workbench, oppure in VS Code l'estensione SQLTools con il driver MySQL.
+
+Va installato prima della prima lezione: su Windows con l'installer di [MySQL Community Server](https://dev.mysql.com/downloads/installer/) (annota la password di `root` che scegli), su macOS con `brew install mysql@8.4` e `brew services start mysql@8.4`.
 
 ## Task
 
@@ -39,21 +41,22 @@ Proposta: **SQLite**. Il database è un singolo file, non serve installare un se
 
 ### Bonus
 
-- [ ] Indici sulle colonne usate nei filtri, confrontando i piani di esecuzione con `EXPLAIN QUERY PLAN`.
+- [ ] Indici sulle colonne usate nei filtri, confrontando i piani di esecuzione con `EXPLAIN`.
 - [ ] Una transazione che crea un articolo insieme ai suoi tag.
 - [ ] Una vista `published_posts`.
-- [ ] Esportare gli articoli in JSON con le funzioni JSON di SQLite: tornerà utile nel modulo JavaScript.
+- [ ] Esportare gli articoli in JSON con le funzioni JSON di MySQL (`JSON_OBJECT`, `JSON_ARRAYAGG`): tornerà utile nel modulo JavaScript.
 
 ## È fatto quando
 
 - Questi comandi girano senza errori:
   ```bash
-  sqlite3 database/blog.db < database/schema.sql
-  sqlite3 database/blog.db < database/seed.sql
+  mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS blog"
+  mysql -u root -p blog < database/schema.sql
+  mysql -u root -p blog < database/seed.sql
   ```
 - Ogni query di `queries.sql` restituisce quello che mostra il Figma.
 
-Il file `blog.db` **non** va nel repository (è in `.gitignore`): chiunque lo ricrea con gli script.
+Il database vive nel MySQL di ognuno, non nel repository: chiunque lo ricrea con gli script.
 
 ## Non serve ancora
 
