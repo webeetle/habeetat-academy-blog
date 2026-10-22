@@ -9,7 +9,7 @@ Questo documento è la "colla" tra i moduli: descrive le pagine, la forma dei da
 ┌────────────────────────────┐       ┌───────────────────────────┐       ┌──────────────────────────┐
 │ frontend/                  │       │ backend/                  │       │ frontend-react/          │
 │  pagine HTML + CSS         │       │  Node.js + Express        │       │  React + Vite            │
-│  js/pagine → js/api.js ────┼──────▶│  /api/...  ──▶  SQLite ◀──┼───────┼── componenti → /api/...  │
+│  js/pagine → js/api.js ────┼──────▶│  /api/...  ──▶  MySQL  ◀──┼───────┼── componenti → /api/...  │
 │              (modulo 04:   │ fetch │            database/*.sql │ fetch │                          │
 │               js/data.js)  │       │            (modulo 03)    │       │                          │
 └────────────────────────────┘       └───────────────────────────┘       └──────────────────────────┘
@@ -182,9 +182,10 @@ Le funzioni di scrittura lanciano un errore (`throw new Error("messaggio")`) se 
 
 | Scelta                    | Scelta fatta                          | Perché                                                         |
 |---------------------------|---------------------------------------|----------------------------------------------------------------|
-| Database                  | SQLite                                | è un file: niente server da installare sui portatili           |
+| Database                  | MySQL 8.4 LTS, database `blog`        | un server di database come nei progetti reali; si installa una volta sui portatili |
+| Connessione da Node.js    | `mysql2` (versione con le Promise)    | si usa con `async`/`await`; utente e password stanno in `backend/.env` |
 | Formato del contenuto     | Markdown                              | nell'editor basta una `textarea`; si converte in HTML con una libreria (`marked`, `react-markdown`) |
-| Versione di Node.js       | 24 LTS                                | include `node:sqlite`, quindi nessuna dipendenza nativa da compilare |
+| Versione di Node.js       | 24 LTS                                | la LTS attuale; legge da sola il file `.env` (`process.loadEnvFile`) |
 | Server web                | Express 5, che serve anche `frontend/` | un solo indirizzo (`http://localhost:3000`), nessun problema di CORS |
 | Build React               | Vite, con proxy di `/api` verso Express | standard attuale, avvio immediato                             |
 | Test end-to-end           | Playwright + playwright-bdd, scenari Gherkin in italiano | Gherkin eseguibile, gira su tutti i sistemi operativi |

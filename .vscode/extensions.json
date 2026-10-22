@@ -1,7 +1,8 @@
 {
   "recommendations": [
     "ritwickdey.LiveServer",
-    "qwtel.sqlite-viewer",
+    "mtxr.sqltools",
+    "mtxr.sqltools-driver-mysql",
     "esbenp.prettier-vscode"
   ]
 }
