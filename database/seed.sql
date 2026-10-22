@@ -3,12 +3,12 @@
 -- (18 pubblicati, 4 bozze, 2 archiviati, come nella schermata Gestione post).
 --
 -- Si esegue dopo schema.sql:
---   sqlite3 database/blog.db < database/seed.sql
+--   mysql -u root -p blog < database/seed.sql
 --
 -- Nelle stringhe SQL l'apostrofo si scrive due volte: 'l''articolo'.
+-- In MySQL anche la barra rovesciata: '\\' diventa \.
+-- Le date sono in UTC, nel formato 'AAAA-MM-GG hh:mm:ss.mmm'.
 -- =============================================================================
-
-PRAGMA foreign_keys = ON;
 
 
 -- -----------------------------------------------------------------------------
@@ -65,9 +65,9 @@ VALUES (
   'published',
   0,
   '["Il terminale permette di fare in pochi secondi operazioni che richiederebbero molti clic.", "Bash è la shell che useremo; su Windows si può usare Git Bash oppure WSL.", "pwd, mkdir, cd, touch e ls bastano per creare e navigare un progetto.", "cd .. sale di un livello e cd ~ riporta alla cartella home.", "rm cancella definitivamente: rileggi sempre il comando prima di premere Invio."]',
-  '2026-02-09T07:00:00.000Z',
-  '2026-02-03T15:20:00.000Z',
-  '2026-02-09T07:00:00.000Z',
+  '2026-02-09 07:00:00.000',
+  '2026-02-03 15:20:00.000',
+  '2026-02-09 07:00:00.000',
   '## Perché usare il terminale
 
 Abituati come siamo a icone e finestre, aprire un terminale per la prima volta può sembrare un salto indietro nel tempo. Eppure chi sviluppa software lo usa ogni giorno: per installare strumenti, avviare progetti, usare Git, collegarsi ai server. Il motivo è semplice: con qualche parola scritta si fanno in un secondo operazioni che con il mouse richiederebbero decine di clic, e soprattutto si possono automatizzare.
@@ -117,9 +117,9 @@ VALUES (
   'archived',
   0,
   '["Guida d''archivio, usata nelle edizioni in cui il percorso si chiamava Habeetat School.", "Gli strumenti di base erano un editor di codice, Git e Node.js con npm.", "Gli installer vanno scaricati dai siti ufficiali; per Node.js meglio la versione LTS.", "git --version, node --version e npm --version verificano l''installazione.", "Nome ed email per Git si configurano una sola volta per computer."]',
-  '2026-02-16T07:00:00.000Z',
-  '2026-02-11T16:45:00.000Z',
-  '2026-07-21T09:15:00.000Z',
+  '2026-02-16 07:00:00.000',
+  '2026-02-11 16:45:00.000',
+  '2026-07-21 09:15:00.000',
   '## Perché questa guida è archiviata
 
 Questa pagina raccoglie le istruzioni di installazione usate nelle scorse edizioni, quando il percorso si chiamava ancora Habeetat School. Gli strumenti cambiano in fretta e alcune indicazioni potrebbero non essere più aggiornate: per questo la guida è stata archiviata e verrà sostituita da una nuova versione. I concetti di fondo, però, restano validi.
@@ -171,9 +171,9 @@ VALUES (
   'published',
   0,
   '["Git è un sistema di controllo di versione che registra la storia di un progetto.", "Un commit è una fotografia dei file con un messaggio che spiega cosa è cambiato.", "Un branch permette di provare modifiche senza toccare il ramo principale.", "Il merge unisce il lavoro di due branch; i conflitti si risolvono a mano."]',
-  '2026-02-23T07:00:00.000Z',
-  '2026-02-18T14:10:00.000Z',
-  '2026-02-24T10:30:00.000Z',
+  '2026-02-23 07:00:00.000',
+  '2026-02-18 14:10:00.000',
+  '2026-02-24 10:30:00.000',
   '## Un salvataggio con la memoria
 
 Hai mai salvato un file come `relazione-finale-v2-DEFINITIVA.docx`? Git nasce per risolvere proprio questo problema. È un **sistema di controllo di versione**: registra la storia del tuo progetto, ti dice chi ha cambiato cosa e quando, e ti permette di tornare a una versione precedente se qualcosa va storto.
@@ -226,9 +226,9 @@ VALUES (
   'published',
   0,
   '["Un''interfaccia accessibile può essere usata da tutte le persone, anche con disabilità.", "Le immagini hanno bisogno di un testo alternativo; quelle decorative di un alt vuoto.", "Ogni campo di un modulo deve avere un''etichetta collegata tramite for e id.", "Per le azioni si usa button, che funziona già con la tastiera.", "I miglioramenti di accessibilità rendono l''esperienza migliore per tutti."]',
-  '2026-03-02T07:00:00.000Z',
-  '2026-02-25T17:05:00.000Z',
-  '2026-03-02T07:00:00.000Z',
+  '2026-03-02 07:00:00.000',
+  '2026-02-25 17:05:00.000',
+  '2026-03-02 07:00:00.000',
   '## Che cosa significa accessibile
 
 Un''interfaccia è **accessibile** quando può essere usata da tutte le persone, comprese quelle con disabilità visive, motorie, uditive o cognitive. Pensa a chi naviga con uno screen reader, un programma che legge ad alta voce il contenuto della pagina; a chi non usa il mouse e si sposta solo con la tastiera; a chi legge da uno smartphone sotto il sole.
@@ -275,9 +275,9 @@ VALUES (
   'published',
   0,
   '["Un div è solo una scatola: non dice nulla sul significato del contenuto.", "Tag come header, nav, main, article e footer descrivono la struttura della pagina.", "Il tag main va usato una sola volta per pagina.", "L''HTML semantico migliora accessibilità, SEO e manutenzione del codice."]',
-  '2026-03-09T07:00:00.000Z',
-  '2026-03-04T16:30:00.000Z',
-  '2026-03-09T07:00:00.000Z',
+  '2026-03-09 07:00:00.000',
+  '2026-03-04 16:30:00.000',
+  '2026-03-09 07:00:00.000',
   '## Il problema dei div
 
 Con i `<div>` si può costruire qualsiasi layout. Il problema è che un `<div>` non dice nulla sul suo contenuto: è solo una scatola. Una pagina fatta solo di `<div>` può sembrare perfetta a occhio, ma per un browser, un motore di ricerca o uno screen reader è un elenco di scatole tutte uguali. Un po'' come un libro senza capitoli né titoli: il testo c''è, ma orientarsi è faticoso.
@@ -335,9 +335,9 @@ VALUES (
   'published',
   0,
   '["Chiedere aiuto è una competenza apprezzata nei team di sviluppo, non una debolezza.", "Prova da solo per circa 20 minuti, poi chiedi: tentare insegna, bloccarsi troppo no.", "Una buona domanda include obiettivo, errore completo, tentativi fatti e codice minimo.", "Spiegare il problema ad alta voce spesso porta alla soluzione: è il rubber duck debugging."]',
-  '2026-03-16T07:00:00.000Z',
-  '2026-03-11T13:45:00.000Z',
-  '2026-03-16T07:00:00.000Z',
+  '2026-03-16 07:00:00.000',
+  '2026-03-11 13:45:00.000',
+  '2026-03-16 07:00:00.000',
   '## Il mito di chi fa tutto da solo
 
 Molti principianti pensano che chiedere aiuto sia un segno di debolezza. Così passano ore davanti allo stesso errore, si scoraggiano e a volte mollano. Nei team di sviluppo succede l''opposto: chi sa chiedere bene è considerato una risorsa preziosa, perché sblocca il proprio lavoro e spesso anche quello degli altri.
@@ -381,9 +381,9 @@ VALUES (
   'published',
   0,
   '["Flexbox è un modello di layout CSS per disporre elementi in riga o in colonna.", "Le proprietà principali si scrivono sul contenitore, a partire da display: flex.", "justify-content agisce sull''asse principale, align-items su quello trasversale.", "Con flex-direction: column i due assi si scambiano.", "Per centrare tutto bastano display: flex e justify-content e align-items a center."]',
-  '2026-03-23T07:00:00.000Z',
-  '2026-03-18T15:40:00.000Z',
-  '2026-03-25T08:20:00.000Z',
+  '2026-03-23 07:00:00.000',
+  '2026-03-18 15:40:00.000',
+  '2026-03-25 08:20:00.000',
   '## Il problema dell''allineamento
 
 Per anni centrare un elemento in una pagina web è stato quasi una barzelletta tra sviluppatori. Poi è arrivato **Flexbox**, un modello di layout del CSS pensato per disporre elementi su una riga o su una colonna, distribuendo lo spazio in modo intelligente.
@@ -435,9 +435,9 @@ VALUES (
   'published',
   0,
   '["Per imparare a programmare bisogna scrivere codice, non solo leggere o guardare video.", "Sessioni brevi e quotidiane funzionano meglio di lunghe maratone occasionali.", "Rompere il codice di proposito e spiegarlo ad altri aiuta a capirlo davvero.", "La confusione fa parte dell''apprendimento: a volte serve solo una pausa.", "Il venerdì di consolidamento a fine modulo è un allenamento, non un esame."]',
-  '2026-03-30T07:00:00.000Z',
-  '2026-03-25T18:10:00.000Z',
-  '2026-03-30T07:00:00.000Z',
+  '2026-03-30 07:00:00.000',
+  '2026-03-25 18:10:00.000',
+  '2026-03-30 07:00:00.000',
   '## Leggere non basta
 
 Programmare è come suonare uno strumento: puoi leggere tutti i libri del mondo sulla chitarra, ma se non la prendi in mano non impari a suonare. Lo stesso vale per il codice. Guardare un video tutorial dà la sensazione di aver capito, ma la prova vera arriva quando chiudi il video e provi a rifare tutto da solo.
@@ -478,9 +478,9 @@ VALUES (
   'published',
   0,
   '["JavaScript rende interattive le pagine web e, con Node.js, gira anche sui server.", "Si usa const per i valori fissi e let per quelli che cambiano; var è da evitare.", "Le funzioni ricevono parametri e restituiscono un risultato riutilizzabile.", "filter e reduce permettono di lavorare sugli array in modo chiaro e compatto.", "La console del browser è il posto più rapido per fare i primi esercizi."]',
-  '2026-04-13T07:00:00.000Z',
-  '2026-04-08T14:00:00.000Z',
-  '2026-04-13T07:00:00.000Z',
+  '2026-04-13 07:00:00.000',
+  '2026-04-08 14:00:00.000',
+  '2026-04-13 07:00:00.000',
   '## Il linguaggio del web
 
 JavaScript è il linguaggio che rende interattive le pagine web: apre menu, controlla i moduli, aggiorna i contenuti senza ricaricare la pagina. Grazie a Node.js gira anche fuori dal browser, sui server. Impararlo bene significa poter lavorare su tutte le parti di un''applicazione. Si comincia da tre concetti.
@@ -533,9 +533,9 @@ VALUES (
   'published',
   0,
   '["Un database relazionale organizza i dati in tabelle collegate tra loro.", "Ogni tabella ha colonne, righe e una chiave primaria che identifica ogni riga.", "Le chiavi esterne collegano le tabelle senza duplicare i dati.", "Con JOIN una query SQL ricompone le informazioni di più tabelle.", "La normalizzazione evita le duplicazioni: ogni informazione sta in un solo posto."]',
-  '2026-04-20T07:00:00.000Z',
-  '2026-04-15T16:15:00.000Z',
-  '2026-04-21T09:40:00.000Z',
+  '2026-04-20 07:00:00.000',
+  '2026-04-15 16:15:00.000',
+  '2026-04-21 09:40:00.000',
   '## Perché servono i database
 
 Quasi ogni applicazione deve ricordare qualcosa: gli utenti registrati, i prodotti di un negozio, i post di un blog. Questi dati vivono in un **database**. Il tipo più diffuso è il database **relazionale**, in cui i dati sono organizzati in tabelle collegate tra loro. Il linguaggio per crearle e interrogarle si chiama **SQL**.
@@ -590,9 +590,9 @@ VALUES (
   'published',
   0,
   '["Scrum è un framework agile che divide il lavoro in cicli brevi chiamati sprint.", "I ruoli sono tre: Product Owner, Scrum Master e Developers.", "Gli eventi principali sono sprint planning, daily scrum, sprint review e retrospettiva.", "Una board con colonne come Da fare, In corso e Fatto rende visibile il lavoro.", "Scrum premia la trasparenza: i problemi emergono presto, quando costano poco."]',
-  '2026-04-27T07:00:00.000Z',
-  '2026-04-22T11:30:00.000Z',
-  '2026-04-27T07:00:00.000Z',
+  '2026-04-27 07:00:00.000',
+  '2026-04-22 11:30:00.000',
+  '2026-04-27 07:00:00.000',
   '## Cos''è Scrum
 
 Scrum è un **framework agile** per organizzare il lavoro di un team. Invece di pianificare tutto all''inizio e consegnare dopo mesi, il lavoro viene diviso in cicli brevi, chiamati **sprint**, che durano al massimo un mese e spesso una o due settimane. Alla fine di ogni sprint il team ha qualcosa di funzionante da mostrare e può correggere la rotta.
@@ -640,9 +640,9 @@ VALUES (
   'published',
   0,
   '["Node.js esegue il codice JavaScript su un singolo thread, una cosa alla volta.", "Le operazioni lente vengono delegate e le loro callback messe in coda.", "L''event loop esegue le callback in coda quando il codice in corso è terminato.", "Anche un setTimeout di zero millisecondi viene eseguito dopo il codice sincrono.", "I calcoli pesanti e sincroni bloccano l''event loop: meglio le funzioni asincrone."]',
-  '2026-05-11T07:00:00.000Z',
-  '2026-05-06T15:50:00.000Z',
-  '2026-05-11T07:00:00.000Z',
+  '2026-05-11 07:00:00.000',
+  '2026-05-06 15:50:00.000',
+  '2026-05-11 07:00:00.000',
   '## Un solo cameriere, tanti clienti
 
 Immagina un bar con un solo cameriere. Prende l''ordinazione del primo cliente, la passa alla macchina del caffè e, invece di restare fermo ad aspettare, va subito al tavolo successivo. Quando un caffè è pronto, torna a consegnarlo.
@@ -694,8 +694,8 @@ VALUES (
   0,
   '["Express è un framework minimale per creare server web con Node.js.", "npm init -y e npm install express preparano il progetto.", "app.get definisce una rotta, app.listen mette il server in ascolto su una porta.", "Il server si ferma con Ctrl+C; node --watch lo riavvia a ogni salvataggio."]',
   NULL,
-  '2026-05-13T15:00:00.000Z',
-  '2026-05-20T17:40:00.000Z',
+  '2026-05-13 15:00:00.000',
+  '2026-05-20 17:40:00.000',
   '## Cos''è Express
 
 Node.js permette di creare un server web anche da solo, ma il codice diventa presto lungo e ripetitivo. **Express** è un framework minimale che semplifica il lavoro: gestisce le rotte, le richieste e le risposte con poche righe. È uno dei pacchetti più usati dell''intero ecosistema npm e lo incontrerai nel modulo dedicato a Node.js, insieme all''event loop e a npm.
@@ -756,9 +756,9 @@ VALUES (
   'published',
   0,
   '["In React un''interfaccia è fatta di componenti, funzioni che restituiscono JSX.", "Le props sono i dati che un componente riceve, come i parametri di una funzione.", "In JSX si usa className e le parentesi graffe inseriscono valori JavaScript.", "I nomi dei componenti iniziano con la maiuscola e le props sono in sola lettura.", "Disegnare riquadri sull''interfaccia aiuta a individuare i componenti."]',
-  '2026-05-25T07:00:00.000Z',
-  '2026-05-20T14:25:00.000Z',
-  '2026-05-26T08:10:00.000Z',
+  '2026-05-25 07:00:00.000',
+  '2026-05-20 14:25:00.000',
+  '2026-05-26 08:10:00.000',
   '## L''interfaccia come un set di mattoncini
 
 Guarda una pagina qualsiasi: un''intestazione, una lista di articoli, ognuno con titolo, immagine e pulsante. **React**, la libreria JavaScript per costruire interfacce, ti chiede di vederla come un insieme di pezzi riutilizzabili: i **componenti**.
@@ -815,9 +815,9 @@ VALUES (
   'published',
   0,
   '["In una software house il codice è centrale, ma il lavoro include molta comunicazione.", "Momenti tipici: daily, sviluppo su branch, code review, test e confronto con chi usa il prodotto.", "La code review non è un esame: è il modo in cui il team impara insieme.", "Servono anche human skills: spiegare problemi, chiedere aiuto, accettare feedback.", "A chi inizia si chiedono soprattutto curiosità e voglia di imparare."]',
-  '2026-06-08T07:00:00.000Z',
-  '2026-06-03T10:20:00.000Z',
-  '2026-06-08T07:00:00.000Z',
+  '2026-06-08 07:00:00.000',
+  '2026-06-03 10:20:00.000',
+  '2026-06-08 07:00:00.000',
   '## Non solo codice
 
 Molti immaginano lo sviluppatore come una persona chiusa in una stanza buia, cuffie in testa, a scrivere codice per otto ore di fila. La realtà è diversa. In una software house il codice è il cuore del lavoro, ma intorno c''è molto altro: confronto con i colleghi, analisi dei problemi, test, documentazione. Ogni azienda ha le sue abitudini, ma alcuni momenti si ritrovano quasi ovunque.
@@ -858,9 +858,9 @@ VALUES (
   'published',
   0,
   '["La mentalità QA si chiede sempre cosa potrebbe andare storto.", "Un bug trovato prima del rilascio costa molto meno di uno scoperto dagli utenti.", "Gherkin descrive il comportamento atteso in tre passaggi: Dato, Quando, Allora.", "Uno scenario può diventare un test automatico, per esempio con node:test.", "Valori al limite e input sbagliati sono ottime fonti di nuovi scenari."]',
-  '2026-06-22T07:00:00.000Z',
-  '2026-06-17T16:35:00.000Z',
-  '2026-06-22T07:00:00.000Z',
+  '2026-06-22 07:00:00.000',
+  '2026-06-17 16:35:00.000',
+  '2026-06-22 07:00:00.000',
   '## Pensare come chi rompe le cose
 
 Chi si occupa di **Quality Assurance** (QA) ha una domanda fissa in testa: cosa potrebbe andare storto? Un campo lasciato vuoto, un numero negativo, un doppio clic sul pulsante di pagamento. Avere una mentalità QA significa guardare il proprio lavoro con gli occhi di chi lo userà, e anche di chi proverà, volontariamente o no, a romperlo.
@@ -922,8 +922,8 @@ VALUES (
   0,
   '["Lo stato serve per i dati che nascono e cambiano dentro un componente.", "useState restituisce il valore attuale e una funzione per aggiornarlo.", "Ogni aggiornamento dello stato fa ridisegnare il componente.", "Lo stato non va modificato direttamente e gli hook non vanno messi in condizioni o cicli."]',
   NULL,
-  '2026-06-24T14:20:00.000Z',
-  '2026-07-02T16:50:00.000Z',
+  '2026-06-24 14:20:00.000',
+  '2026-07-02 16:50:00.000',
   '## Quando i dati cambiano
 
 Nell''articolo su componenti e props abbiamo visto come passare dati da un componente all''altro. Ma alcune informazioni nascono e cambiano *dentro* il componente: il numero di like, il testo scritto in un campo, un menu aperto o chiuso. Per queste serve lo **stato**. Le props sono come gli argomenti che ricevi da chi ti chiama; lo stato è come un quaderno personale in cui il componente prende appunti.
@@ -974,9 +974,9 @@ VALUES (
   'published',
   0,
   '["Habeetat Academy è un percorso gratuito di 13 settimane organizzato da weBeetle.", "Le edizioni precedenti si chiamavano Habeetat School; la sesta è quella 2026/2027.", "È pensato per studenti delle superiori e principianti, senza esperienza richiesta.", "Lezioni lunedì e mercoledì 17-19, più un venerdì di consolidamento a fine modulo.", "Dopo le lezioni, quattro settimane di progetto open source con Scrum all''Habeetat."]',
-  '2026-07-06T07:00:00.000Z',
-  '2026-06-29T10:40:00.000Z',
-  '2026-07-08T09:15:00.000Z',
+  '2026-07-06 07:00:00.000',
+  '2026-06-29 10:40:00.000',
+  '2026-07-08 09:15:00.000',
   '## Le prime tre domande
 
 **1. Che cos''è Habeetat Academy?** È un percorso gratuito di 13 settimane organizzato da weBeetle, software house di Angri, in provincia di Salerno, per chi vuole diventare sviluppatore web. Le edizioni precedenti si chiamavano **Habeetat School**: con la sesta edizione, quella 2026/2027, il percorso prende il nome di **Habeetat Academy**.
@@ -1021,9 +1021,9 @@ VALUES (
   'published',
   0,
   '["Prima della prima lezione conviene preparare computer, editor, browser ed email.", "Serve anche un account su una piattaforma di hosting Git per il modulo Git & Bash.", "Le lezioni sono il lunedì e il mercoledì dalle 17:00 alle 19:00.", "A fine modulo c''è un venerdì pomeriggio di consolidamento con esercizi.", "Nessuno si aspetta che tu sappia già tutto: conta la voglia di provarci."]',
-  '2026-07-28T07:00:00.000Z',
-  '2026-07-27T15:30:00.000Z',
-  '2026-07-28T07:00:00.000Z',
+  '2026-07-28 07:00:00.000',
+  '2026-07-27 15:30:00.000',
+  '2026-07-28 07:00:00.000',
   '## Prima della prima lezione
 
 Iniziare un percorso nuovo emoziona sempre un po''. Per arrivare al primo giorno senza ansia abbiamo preparato una checklist: poche cose concrete da sistemare prima di sederti in aula, così potrai concentrarti su ciò che conta davvero, cioè imparare.
@@ -1074,9 +1074,9 @@ VALUES (
   'archived',
   0,
   '["L''articolo riguarda la terza edizione, quando il percorso si chiamava Habeetat School.", "La retrospettiva serve a migliorare il modo di lavorare, senza cercare colpevoli.", "Un formato semplice divide le idee in continuare, smettere e iniziare.", "Scrivere in silenzio prima di discutere dà spazio anche a chi parla meno.", "Ogni retrospettiva deve chiudersi con azioni piccole, chiare e verificabili."]',
-  '2026-08-01T07:00:00.000Z',
-  '2026-07-29T16:20:00.000Z',
-  '2026-09-01T08:30:00.000Z',
+  '2026-08-01 07:00:00.000',
+  '2026-07-29 16:20:00.000',
+  '2026-09-01 08:30:00.000',
   '## Una nota prima di iniziare
 
 Questo articolo è dedicato alla retrospettiva della terza edizione, quando il percorso si chiamava ancora **Habeetat School**. Lo conserviamo perché racconta uno strumento che usiamo ancora oggi, ogni venerdì della fase di progetto: la retrospettiva.
@@ -1121,9 +1121,9 @@ VALUES (
   'published',
   0,
   '["Dopo le 13 settimane di lezioni inizia una fase di progetto di quattro settimane.", "Si lavora all''Habeetat, lo spazio di weBeetle, su un unico progetto open source.", "Il lavoro segue Scrum: planning il lunedì, review e retrospettiva il venerdì.", "Un progetto open source è pubblico e diventa un lavoro reale da mostrare.", "È la fase in cui competenze tecniche e human skills si incontrano davvero."]',
-  '2026-09-16T07:00:00.000Z',
-  '2026-09-09T15:45:00.000Z',
-  '2026-09-16T07:00:00.000Z',
+  '2026-09-16 07:00:00.000',
+  '2026-09-09 15:45:00.000',
+  '2026-09-16 07:00:00.000',
   '## Dopo le lezioni, il progetto
 
 Tredici settimane di lezioni sono tante: dall''introduzione alle human skills, da Git all''HTML, dai database a JavaScript, fino a Node.js, React e testing. Ma il percorso di Habeetat Academy non finisce con l''ultima lezione. Subito dopo inizia la **fase di progetto**: quattro settimane in cui si mette in pratica tutto quello che si è imparato, lavorando come in un vero team di sviluppo.
@@ -1168,9 +1168,9 @@ VALUES (
   'published',
   1,
   '["La Lean UX Discovery serve a capire il problema prima di disegnare le soluzioni.", "Ogni progetto parte da ipotesi: vanno scritte, raggruppate e verificate con piccoli esperimenti.", "I post-it aiutano a raccogliere le idee e a far emergere i temi ricorrenti.", "Spesso le metodologie danno un nome a pratiche che usiamo già in modo spontaneo.", "Tre domande utili: per chi è, quale problema risolve, come verificarlo spendendo poco."]',
-  '2026-09-17T07:00:00.000Z',
-  '2026-09-10T14:30:00.000Z',
-  '2026-09-17T07:00:00.000Z',
+  '2026-09-17 07:00:00.000',
+  '2026-09-10 14:30:00.000',
+  '2026-09-17 07:00:00.000',
   '## Prima di disegnare, capire
 
 Quando si parla di UX si pensa subito a schermate, colori e pulsanti. Eppure il lavoro più importante avviene prima di aprire qualsiasi strumento di design: capire chi userà il prodotto, che problema ha e perché quel problema conta. È questo il cuore della **Lean UX Discovery**, una fase in cui il team esplora, fa domande e mette alla prova le proprie ipotesi prima di investire settimane di sviluppo.
@@ -1217,10 +1217,10 @@ VALUES (
   3,  -- JavaScript
   'draft',
   0,
-  '["Per iniziare servono un editor di codice, Node.js e npm.", "Conviene installare la versione LTS di Node.js, scaricandola dal sito ufficiale.", "npm init -y crea il package.json, la carta d''identità del progetto.", "Con \"type\": \"module\" nel package.json si possono usare import ed export."]',
+  '["Per iniziare servono un editor di codice, Node.js e npm.", "Conviene installare la versione LTS di Node.js, scaricandola dal sito ufficiale.", "npm init -y crea il package.json, la carta d''identità del progetto.", "Con \\"type\\": \\"module\\" nel package.json si possono usare import ed export."]',
   NULL,
-  '2026-09-14T09:30:00.000Z',
-  '2026-09-14T11:05:00.000Z',
+  '2026-09-14 09:30:00.000',
+  '2026-09-14 11:05:00.000',
   '## Cosa ci serve
 
 Prima di scrivere JavaScript fuori dal browser servono tre strumenti, tutti gratuiti:
@@ -1271,8 +1271,8 @@ VALUES (
   0,
   '["I comandi davvero indispensabili per Bash e Git sono pochi e si imparano con la pratica.", "Con pwd, ls, cd, mkdir, touch e cat ci si orienta tra file e cartelle.", "Il flusso Git di base: modificare, controllare con status, preparare con add, salvare con commit.", "Il tasto Tab completa i nomi ed evita errori di battitura.", "Errori tipici: dimenticare git add, scrivere messaggi vaghi, usare rm senza attenzione."]',
   NULL,
-  '2026-09-15T14:10:00.000Z',
-  '2026-09-15T17:25:00.000Z',
+  '2026-09-15 14:10:00.000',
+  '2026-09-15 17:25:00.000',
   '## Perché una guida rapida
 
 Nelle prime settimane il terminale può sembrare un muro di testo. In realtà i comandi che servono davvero sono pochi e, dopo qualche giorno di pratica, diventano automatici. Questa guida raccoglie quelli che userai più spesso, divisi in due gruppi: **Bash** per muoverti tra file e cartelle, **Git** per tenere traccia delle modifiche al codice. Tienila aperta in una scheda durante le lezioni.
