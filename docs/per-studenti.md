@@ -106,5 +106,5 @@ Su GitHub scegli la branch dal menu a tendina in alto a sinistra, poi *Code → 
 All'apertura del progetto, VS Code ti propone alcune estensioni consigliate (sono elencate in `.vscode/extensions.json`). Installale: servono durante i moduli.
 
 - **Live Server**: apre le pagine HTML nel browser e le aggiorna a ogni salvataggio. Dal modulo JavaScript in poi serve davvero, perché i moduli ES (`<script type="module">`) non funzionano aprendo il file con un doppio clic.
-- **SQLite Viewer**: per guardare il contenuto del database (modulo 03).
+- **SQLTools** e **SQLTools MySQL/MariaDB**: per guardare il contenuto del database MySQL (modulo 03).
 - **Prettier**: formatta il codice in automatico.
