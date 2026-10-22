@@ -52,7 +52,7 @@ export function validateStatus(status) {
 const text = (value) => (typeof value === "string" ? value.trim() : "");
 
 /** Dati per creare o modificare un articolo (forma descritta in docs/architettura.md) */
-export function validatePostInput(body, db) {
+export async function validatePostInput(body, db) {
   if (!body || typeof body !== "object") throw badRequest("Invia i dati dell'articolo in formato JSON.");
 
   const data = {
@@ -75,9 +75,8 @@ export function validatePostInput(body, db) {
   if (data.coverImage && /^(data|javascript):/i.test(data.coverImage)) {
     throw badRequest("Carica l'immagine con /api/uploads e usa il percorso che ricevi.");
   }
-  if (!db.prepare("SELECT 1 FROM categories WHERE slug = ?").get(data.category)) {
-    throw badRequest("Categoria non valida.");
-  }
+  const [categories] = await db.query("SELECT 1 FROM categories WHERE slug = ?", [data.category]);
+  if (categories.length === 0) throw badRequest("Categoria non valida.");
   if (data.tags.length > 10) throw badRequest("Un articolo può avere al massimo 10 tag.");
   if (data.tags.some((tag) => tag.length > 30)) throw badRequest("Un tag può avere al massimo 30 caratteri.");
   if (data.tags.some((tag) => !slugify(tag))) throw badRequest("Un tag deve contenere almeno una lettera o un numero.");
