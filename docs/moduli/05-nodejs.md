@@ -16,7 +16,7 @@
 
 ## Obiettivo
 
-Costruire le **API REST** del blog con Node.js ed Express, collegate al database SQLite, e collegarci il frontend.
+Costruire le **API REST** del blog con Node.js ed Express, collegate al database MySQL `blog`, e collegarci il frontend.
 
 Il modulo è diviso dalle vacanze di Natale. Una possibile divisione: a dicembre i fondamenti di Node.js applicati al progetto (npm, moduli, filesystem, lo script che crea il database); a gennaio Express, le API e il collegamento con il frontend.
 
@@ -25,8 +25,8 @@ Il modulo è diviso dalle vacanze di Natale. Una possibile divisione: a dicembre
 ### Base
 
 - [ ] `backend/`: progetto npm (`npm init`), dipendenze e script `start` e `dev` (`node --watch`).
-- [ ] Script `npm run db:reset`: legge `database/schema.sql` e `database/seed.sql` con il modulo `fs` e ricrea il database.
-- [ ] Connessione a SQLite. Proposta: il modulo integrato `node:sqlite` di Node.js 24, che non richiede dipendenze native.
+- [ ] Script `npm run db:reset`: legge `database/schema.sql` e `database/seed.sql` con il modulo `fs` e ricrea il database (creandolo, se non c'è).
+- [ ] Connessione a MySQL con la libreria `mysql2` (la versione `mysql2/promise`, da usare con `async`/`await`). Utente e password in un file `.env`, che non va su Git.
 - [ ] Le API in lettura descritte in [architettura](../architettura.md#api-rest-modulo-05), con ricerca, filtri e paginazione.
 - [ ] Le API in scrittura (crea, modifica, cambia stato, elimina), con validazione dei dati (errore 400) e articolo non trovato (errore 404).
 - [ ] Express serve anche la cartella `frontend/`: tutto il blog risponde su `http://localhost:3000`.
