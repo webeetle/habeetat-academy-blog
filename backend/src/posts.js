@@ -2,6 +2,8 @@
 // Ogni funzione riceve il database (db) e restituisce oggetti nella forma
 // descritta in docs/architettura.md: è qui che le righe delle tabelle
 // diventano il JSON che arriva al frontend.
+//
+// db.query(sql, valori) restituisce [righe, campi]: con [rows] teniamo solo le righe.
 
 import { transaction } from "./db.js";
 import { slugify } from "./slug.js";
@@ -16,20 +18,24 @@ const SELECT_POST = `
   JOIN categories AS c ON c.id = p.category_id
 `;
 
-function tagsOf(db, postId) {
-  const rows = db
-    .prepare(`
+/** Le date arrivano da mysql2 come oggetti Date: le API le restituiscono come testo ISO 8601 */
+const toIso = (date) => (date ? date.toISOString() : null);
+
+async function tagsOf(db, postId) {
+  const [rows] = await db.query(
+    `
       SELECT t.id, t.slug, t.name
       FROM tags AS t
       JOIN post_tags AS pt ON pt.tag_id = t.id
       WHERE pt.post_id = ?
       ORDER BY t.id
-    `)
-    .all(postId);
-  return rows.map((row) => ({ ...row }));
+    `,
+    [postId],
+  );
+  return rows;
 }
 
-function toPost(db, row) {
+async function toPost(db, row) {
   return {
     id: row.id,
     slug: row.slug,
@@ -38,13 +44,13 @@ function toPost(db, row) {
     content: row.content,
     coverImage: row.cover_image,
     category: { id: row.category_id, slug: row.category_slug, name: row.category_name },
-    tags: tagsOf(db, row.id),
+    tags: await tagsOf(db, row.id),
     status: row.status,
-    featured: row.featured === 1,
-    summary: JSON.parse(row.summary),
-    publishedAt: row.published_at,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
+    featured: row.featured === 1, // BOOLEAN in MySQL è un numero: 1 o 0
+    summary: row.summary, // la colonna è di tipo JSON: mysql2 la trasforma già in array
+    publishedAt: toIso(row.published_at),
+    createdAt: toIso(row.created_at),
+    updatedAt: toIso(row.updated_at),
   };
 }
 
@@ -57,10 +63,10 @@ function toPost(db, row) {
 const SORTS = {
   recent: "coalesce(p.published_at, p.created_at) DESC",
   oldest: "coalesce(p.published_at, p.created_at) ASC",
-  title: "p.title COLLATE NOCASE ASC",
+  title: "p.title ASC", // in MySQL i confronti tra testi non distinguono già le maiuscole
 };
 
-export function listPosts(db, { q, tag, category, status, featured, sort, limit, offset }) {
+export async function listPosts(db, { q, tag, category, status, featured, sort, limit, offset }) {
   // Costruiamo la WHERE pezzo per pezzo, solo con i filtri richiesti.
   // I valori vanno sempre nei parametri (?), mai dentro la stringa SQL.
   const conditions = [];
@@ -86,31 +92,35 @@ export function listPosts(db, { q, tag, category, status, featured, sort, limit,
   }
   if (featured !== undefined) {
     conditions.push("p.featured = ?");
-    params.push(featured ? 1 : 0);
+    params.push(featured);
   }
 
   const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
-  const { total } = db
-    .prepare(`SELECT count(*) AS total FROM posts AS p JOIN categories AS c ON c.id = p.category_id ${where}`)
-    .get(...params);
+  const [[{ total }]] = await db.query(
+    `SELECT count(*) AS total FROM posts AS p JOIN categories AS c ON c.id = p.category_id ${where}`,
+    params,
+  );
 
-  const rows = db
-    .prepare(`${SELECT_POST} ${where} ORDER BY ${SORTS[sort]} LIMIT ? OFFSET ?`)
-    .all(...params, limit, offset);
+  const [rows] = await db.query(`${SELECT_POST} ${where} ORDER BY ${SORTS[sort]} LIMIT ? OFFSET ?`, [
+    ...params,
+    limit,
+    offset,
+  ]);
 
-  return { items: rows.map((row) => toPost(db, row)), total };
+  const items = await Promise.all(rows.map((row) => toPost(db, row)));
+  return { items, total };
 }
 
-export function getPost(db, slug) {
-  const row = db.prepare(`${SELECT_POST} WHERE p.slug = ?`).get(slug);
+export async function getPost(db, slug) {
+  const [[row]] = await db.query(`${SELECT_POST} WHERE p.slug = ?`, [slug]);
   return row ? toPost(db, row) : null;
 }
 
 /** 3 articoli pubblicati affini: 2 punti per la stessa categoria, 1 per ogni tag in comune */
-export function getSuggestedPosts(db, slug) {
-  const rows = db
-    .prepare(`
+export async function getSuggestedPosts(db, slug) {
+  const [rows] = await db.query(
+    `
       SELECT s.slug,
              2 * (s.category_id = p.category_id) + count(st.tag_id) AS affinity
       FROM posts AS p
@@ -121,117 +131,128 @@ export function getSuggestedPosts(db, slug) {
       GROUP BY s.id
       ORDER BY affinity DESC, s.published_at DESC
       LIMIT 3
-    `)
-    .all(slug);
-  return rows.map((row) => getPost(db, row.slug));
+    `,
+    [slug],
+  );
+  return Promise.all(rows.map((row) => getPost(db, row.slug)));
 }
 
 // ---------------------------------------------------------------------------
 // Scrittura
 // ---------------------------------------------------------------------------
 
-const now = () => new Date().toISOString();
+const now = () => new Date();
+
+async function slugExists(db, slug) {
+  const [rows] = await db.query("SELECT 1 FROM posts WHERE slug = ?", [slug]);
+  return rows.length > 0;
+}
 
 /** Uno slug libero: "titolo", poi "titolo-2", "titolo-3"… */
-function uniqueSlug(db, title) {
+async function uniqueSlug(db, title) {
   const base = slugify(title) || "articolo";
-  const exists = db.prepare("SELECT 1 FROM posts WHERE slug = ?");
   let slug = base;
-  for (let n = 2; exists.get(slug); n++) {
+  for (let n = 2; await slugExists(db, slug); n++) {
     slug = `${base}-${n}`;
   }
   return slug;
 }
 
 /** Collega i tag all'articolo, creando quelli che non esistono ancora */
-function saveTags(db, postId, names) {
-  db.prepare("DELETE FROM post_tags WHERE post_id = ?").run(postId);
-  const insertTag = db.prepare("INSERT INTO tags (slug, name) VALUES (?, ?) ON CONFLICT (slug) DO NOTHING");
-  const findTag = db.prepare("SELECT id FROM tags WHERE slug = ?");
-  const link = db.prepare("INSERT OR IGNORE INTO post_tags (post_id, tag_id) VALUES (?, ?)");
+async function saveTags(db, postId, names) {
+  await db.query("DELETE FROM post_tags WHERE post_id = ?", [postId]);
 
   for (const name of names) {
     const slug = slugify(name);
-    insertTag.run(slug, name);
-    link.run(postId, findTag.get(slug).id);
+    // INSERT IGNORE: se il tag (o il collegamento) esiste già, non succede niente
+    await db.query("INSERT IGNORE INTO tags (slug, name) VALUES (?, ?)", [slug, name]);
+    const [[tag]] = await db.query("SELECT id FROM tags WHERE slug = ?", [slug]);
+    await db.query("INSERT IGNORE INTO post_tags (post_id, tag_id) VALUES (?, ?)", [postId, tag.id]);
   }
 }
 
-function categoryId(db, slug) {
-  return db.prepare("SELECT id FROM categories WHERE slug = ?").get(slug).id;
+async function categoryId(db, slug) {
+  const [[category]] = await db.query("SELECT id FROM categories WHERE slug = ?", [slug]);
+  return category.id;
 }
 
 export function createPost(db, data) {
-  return transaction(db, () => {
+  return transaction(db, async (connection) => {
     const timestamp = now();
-    const slug = uniqueSlug(db, data.title);
-    const { lastInsertRowid } = db
-      .prepare(`
+    const slug = await uniqueSlug(connection, data.title);
+    const [{ insertId }] = await connection.query(
+      `
         INSERT INTO posts (slug, title, excerpt, content, cover_image, category_id, status,
                            published_at, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `)
-      .run(
+      `,
+      [
         slug,
         data.title,
         data.excerpt,
         data.content,
         data.coverImage,
-        categoryId(db, data.category),
+        await categoryId(connection, data.category),
         data.status,
         data.status === "published" ? timestamp : null,
         timestamp,
         timestamp,
-      );
-    saveTags(db, lastInsertRowid, data.tags);
-    return getPost(db, slug);
+      ],
+    );
+    await saveTags(connection, insertId, data.tags);
+    return getPost(connection, slug);
   });
 }
 
 export function updatePost(db, slug, data) {
-  return transaction(db, () => {
-    const post = getPost(db, slug);
+  return transaction(db, async (connection) => {
+    const post = await getPost(connection, slug);
     if (!post) return null;
 
     const timestamp = now();
-    db.prepare(`
-      UPDATE posts
-      SET title = ?, excerpt = ?, content = ?, cover_image = ?, category_id = ?, status = ?,
-          published_at = CASE WHEN ? = 'published' THEN coalesce(published_at, ?) ELSE published_at END,
-          updated_at = ?
-      WHERE id = ?
-    `).run(
-      data.title,
-      data.excerpt,
-      data.content,
-      data.coverImage,
-      categoryId(db, data.category),
-      data.status,
-      data.status,
-      timestamp,
-      timestamp,
-      post.id,
+    await connection.query(
+      `
+        UPDATE posts
+        SET title = ?, excerpt = ?, content = ?, cover_image = ?, category_id = ?, status = ?,
+            published_at = CASE WHEN ? = 'published' THEN coalesce(published_at, ?) ELSE published_at END,
+            updated_at = ?
+        WHERE id = ?
+      `,
+      [
+        data.title,
+        data.excerpt,
+        data.content,
+        data.coverImage,
+        await categoryId(connection, data.category),
+        data.status,
+        data.status,
+        timestamp,
+        timestamp,
+        post.id,
+      ],
     );
-    saveTags(db, post.id, data.tags);
-    return getPost(db, slug);
+    await saveTags(connection, post.id, data.tags);
+    return getPost(connection, slug);
   });
 }
 
-export function setPostStatus(db, slug, status) {
+export async function setPostStatus(db, slug, status) {
   const timestamp = now();
-  const { changes } = db
-    .prepare(`
+  const [{ affectedRows }] = await db.query(
+    `
       UPDATE posts
       SET status = ?,
           published_at = CASE WHEN ? = 'published' THEN coalesce(published_at, ?) ELSE published_at END,
           updated_at = ?
       WHERE slug = ?
-    `)
-    .run(status, status, timestamp, timestamp, slug);
-  return changes ? getPost(db, slug) : null;
+    `,
+    [status, status, timestamp, timestamp, slug],
+  );
+  return affectedRows ? getPost(db, slug) : null;
 }
 
 /** Restituisce true se l'articolo esisteva. I suoi tag si scollegano da soli (ON DELETE CASCADE). */
-export function deletePost(db, slug) {
-  return db.prepare("DELETE FROM posts WHERE slug = ?").run(slug).changes > 0;
+export async function deletePost(db, slug) {
+  const [{ affectedRows }] = await db.query("DELETE FROM posts WHERE slug = ?", [slug]);
+  return affectedRows > 0;
 }

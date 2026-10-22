@@ -1,40 +1,67 @@
-// Connessione al database SQLite, con il modulo integrato in Node.js (node:sqlite).
-import { existsSync, readFileSync } from "node:fs";
+// Connessione al database MySQL, con la libreria mysql2.
+// Tutte le operazioni sono asincrone: si aspetta la risposta del server con await.
+import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import mysql from "mysql2/promise";
 import { DATABASE_DIR } from "./config.js";
 
-export function openDatabase(file) {
-  if (!existsSync(file)) {
-    throw new Error(`Database non trovato (${file}). Crealo con: npm run db:reset`);
+/**
+ * Un "pool" tiene aperte alcune connessioni e le riusa: ogni richiesta HTTP
+ * ne prende una libera invece di aprirne una nuova ogni volta.
+ */
+export async function openDatabase(config) {
+  const db = mysql.createPool({
+    ...config,
+    timezone: "Z", // le date nel database sono in UTC
+  });
+  try {
+    await db.query("SELECT 1 FROM posts LIMIT 1"); // il database risponde e ha le tabelle?
+  } catch (error) {
+    await db.end();
+    throw new Error(
+      `Non riesco a usare il database "${config.database}": ${error.message || error.code}\n` +
+        "Controlla che MySQL sia acceso, che utente e password in backend/.env siano giusti " +
+        "e di aver creato il database con: npm run db:reset",
+    );
   }
-  const db = new DatabaseSync(file);
-  db.exec("PRAGMA foreign_keys = ON"); // SQLite controlla le chiavi esterne solo se glielo chiediamo
   return db;
 }
 
 /**
- * Ricrea tabelle e dati da database/schema.sql e database/seed.sql.
- * Non cancella il file (schema.sql fa già DROP TABLE): così funziona anche
- * mentre il server è acceso, senza doverlo riavviare.
+ * Crea il database se non esiste, poi ricrea tabelle e dati da
+ * database/schema.sql e database/seed.sql. Funziona anche mentre il server
+ * è acceso: schema.sql fa già DROP TABLE.
  */
-export function resetDatabase(file) {
-  const db = new DatabaseSync(file);
-  for (const script of ["schema.sql", "seed.sql"]) {
-    db.exec(readFileSync(path.join(DATABASE_DIR, script), "utf8"));
+export async function resetDatabase({ database, ...config }) {
+  // multipleStatements: un file .sql contiene tanti comandi separati da ;
+  const connection = await mysql.createConnection({ ...config, multipleStatements: true });
+  try {
+    await connection.query(`CREATE DATABASE IF NOT EXISTS \`${database}\``);
+    await connection.query(`USE \`${database}\``);
+    for (const script of ["schema.sql", "seed.sql"]) {
+      await connection.query(await readFile(path.join(DATABASE_DIR, script), "utf8"));
+    }
+  } finally {
+    await connection.end();
   }
-  db.close();
 }
 
-/** Esegue fn dentro una transazione: o va tutto a buon fine, o non cambia niente. */
-export function transaction(db, fn) {
-  db.exec("BEGIN");
+/**
+ * Esegue fn dentro una transazione: o va tutto a buon fine, o non cambia niente.
+ * Tutti i comandi della transazione devono passare dalla stessa connessione,
+ * quella che fn riceve come parametro.
+ */
+export async function transaction(db, fn) {
+  const connection = await db.getConnection();
   try {
-    const result = fn();
-    db.exec("COMMIT");
+    await connection.beginTransaction();
+    const result = await fn(connection);
+    await connection.commit();
     return result;
   } catch (error) {
-    db.exec("ROLLBACK");
+    await connection.rollback();
     throw error;
+  } finally {
+    connection.release(); // la connessione torna libera nel pool
   }
 }

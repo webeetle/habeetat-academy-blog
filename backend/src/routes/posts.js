@@ -15,46 +15,48 @@ import { parseListQuery, validatePostInput, validateStatus } from "../validation
 export function postsRouter(db) {
   const router = Router();
 
+  // Gli handler sono async: se una query fallisce, Express 5 passa l'errore a handleErrors
+
   // GET /api/posts?q=git&tag=css&status=all&sort=recent&limit=6&offset=0
-  router.get("/", (req, res) => {
-    res.json(listPosts(db, parseListQuery(req.query)));
+  router.get("/", async (req, res) => {
+    res.json(await listPosts(db, parseListQuery(req.query)));
   });
 
-  router.get("/:slug", (req, res) => {
-    const post = getPost(db, req.params.slug);
+  router.get("/:slug", async (req, res) => {
+    const post = await getPost(db, req.params.slug);
     if (!post) throw notFound("Articolo");
     res.json(post);
   });
 
-  router.get("/:slug/suggested", (req, res) => {
-    if (!getPost(db, req.params.slug)) throw notFound("Articolo");
-    res.json(getSuggestedPosts(db, req.params.slug));
+  router.get("/:slug/suggested", async (req, res) => {
+    if (!(await getPost(db, req.params.slug))) throw notFound("Articolo");
+    res.json(await getSuggestedPosts(db, req.params.slug));
   });
 
-  router.post("/", (req, res) => {
-    const post = createPost(db, validatePostInput(req.body, db));
+  router.post("/", async (req, res) => {
+    const post = await createPost(db, await validatePostInput(req.body, db));
     res.status(201).json(post);
   });
 
-  router.put("/:slug", (req, res) => {
-    const post = updatePost(db, req.params.slug, validatePostInput(req.body, db));
+  router.put("/:slug", async (req, res) => {
+    const post = await updatePost(db, req.params.slug, await validatePostInput(req.body, db));
     if (!post) throw notFound("Articolo");
     res.json(post);
   });
 
-  router.patch("/:slug/status", (req, res) => {
+  router.patch("/:slug/status", async (req, res) => {
     const status = validateStatus(req.body?.status);
-    const current = getPost(db, req.params.slug);
+    const current = await getPost(db, req.params.slug);
     if (!current) throw notFound("Articolo");
     if (status === "published") {
       // Per pubblicare valgono le stesse regole dell'editor
-      validatePostInput({ ...current, category: current.category.slug, tags: [], status }, db);
+      await validatePostInput({ ...current, category: current.category.slug, tags: [], status }, db);
     }
-    res.json(setPostStatus(db, req.params.slug, status));
+    res.json(await setPostStatus(db, req.params.slug, status));
   });
 
-  router.delete("/:slug", (req, res) => {
-    if (!deletePost(db, req.params.slug)) throw notFound("Articolo");
+  router.delete("/:slug", async (req, res) => {
+    if (!(await deletePost(db, req.params.slug))) throw notFound("Articolo");
     res.status(204).end();
   });
 
