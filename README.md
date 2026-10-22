@@ -55,7 +55,7 @@ Su `main` ci sono solo la documentazione e gli asset: le cartelle si riempiono m
 
 ## Provare il blog finito
 
-La branch `completo` contiene il risultato di tutti i moduli. Serve Node.js 24.
+La branch `completo` contiene il risultato di tutti i moduli. Servono Node.js 24 e MySQL 8.4 acceso (come installarlo: [database/README.md](database/README.md#installare-mysql)).
 
 ```bash
 git switch completo
@@ -63,7 +63,8 @@ git switch completo
 # terminale 1: il backend, che serve anche il frontend HTML e JS → http://localhost:3000
 cd backend
 npm install
-npm run db:reset
+cp .env.example .env    # poi scrivi in .env la password di MySQL (se root non ne ha, salta)
+npm run db:reset        # crea il database blog con i dati di esempio
 npm run dev
 
 # terminale 2: il frontend React → http://localhost:5173
@@ -71,7 +72,7 @@ cd frontend-react
 npm install
 npm run dev
 
-# tutti i test (backend e frontend si avviano da soli)
+# tutti i test (backend e frontend si avviano da soli, sul database di prova blog_test)
 cd tests
 npm install
 npx playwright install chromium
