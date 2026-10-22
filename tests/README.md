@@ -27,7 +27,7 @@ npm run test:e2e      # solo gli scenari Gherkin
 npm run report        # apre il report di Playwright dell'ultima esecuzione
 ```
 
-Non serve avviare niente prima: i test end-to-end accendono da soli il backend (porta 3999, con un database di prova `database/test.db`) e il frontend React (porta 5999), e li spengono alla fine. I test delle API creano un database temporaneo.
+Basta che MySQL sia acceso, con utente e password in `backend/.env` (vedi [backend/README.md](../backend/README.md)). Il resto parte da solo: i test end-to-end accendono il backend (porta 3999) e il frontend React (porta 5999) e li spengono alla fine. I test usano un database di prova, `blog_test`, ricreato da zero a ogni esecuzione: il database `blog` non viene toccato.
 
 ## Come funzionano gli scenari Gherkin
 

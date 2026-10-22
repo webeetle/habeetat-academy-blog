@@ -1,6 +1,7 @@
 // Test delle API del backend (modulo 05), con il test runner integrato in Node.js.
-// Ogni esecuzione crea un database nuovo in una cartella temporanea, avvia
-// l'applicazione Express su una porta libera e la interroga con fetch.
+// Ogni esecuzione ricrea da zero il database di prova blog_test (lo stesso MySQL
+// del backend, ma non tocca il database blog), avvia l'applicazione Express su
+// una porta libera e la interroga con fetch.
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -8,24 +9,29 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, describe, test } from "node:test";
 import { createApp } from "../../backend/src/app.js";
+import { DB_CONFIG } from "../../backend/src/config.js";
 import { openDatabase, resetDatabase } from "../../backend/src/db.js";
 
+const TEST_DB_CONFIG = { ...DB_CONFIG, database: "blog_test" };
+
+let db;
 let server;
 let baseUrl;
 let tempDir;
 
 before(async () => {
   tempDir = mkdtempSync(path.join(tmpdir(), "habeetat-blog-"));
-  const dbPath = path.join(tempDir, "blog.db");
-  resetDatabase(dbPath);
-  const app = createApp(openDatabase(dbPath), { log: false, uploadsDir: path.join(tempDir, "uploads") });
+  await resetDatabase(TEST_DB_CONFIG);
+  db = await openDatabase(TEST_DB_CONFIG);
+  const app = createApp(db, { log: false, uploadsDir: path.join(tempDir, "uploads") });
   server = app.listen(0); // 0 = una porta libera qualsiasi
   await once(server, "listening");
   baseUrl = `http://localhost:${server.address().port}/api`;
 });
 
-after(() => {
+after(async () => {
   server.close();
+  await db.end(); // chiude le connessioni a MySQL, altrimenti il test non termina
   rmSync(tempDir, { recursive: true, force: true });
 });
 

@@ -2,7 +2,7 @@
 // scritti in Gherkin nella cartella features/.
 //
 // Prima dei test vengono avviati, su porte dedicate:
-// - il backend (modulo 05), con un database di prova ricreato da zero;
+// - il backend (modulo 05), con il database di prova blog_test ricreato da zero;
 // - il frontend React (modulo 06), collegato a quel backend.
 import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
@@ -10,7 +10,6 @@ import { defineBddConfig } from "playwright-bdd";
 
 const BACKEND_PORT = 3999;
 const FRONTEND_PORT = 5999;
-const testDatabase = fileURLToPath(new URL("../database/test.db", import.meta.url));
 const testUploads = fileURLToPath(new URL("./.uploads", import.meta.url));
 
 const testDir = defineBddConfig({
@@ -36,7 +35,7 @@ export default defineConfig({
       command: "npm run db:reset && npm start",
       cwd: "../backend",
       url: `http://localhost:${BACKEND_PORT}/api/tags`,
-      env: { PORT: String(BACKEND_PORT), DB_PATH: testDatabase, UPLOADS_DIR: testUploads },
+      env: { PORT: String(BACKEND_PORT), DB_NAME: "blog_test", UPLOADS_DIR: testUploads },
       reuseExistingServer: false,
     },
     {
