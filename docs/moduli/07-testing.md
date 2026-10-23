@@ -6,8 +6,8 @@
 |-------------------|------------------------------------|
 | Docente           | Ciro Tartaglia                     |
 | Lezioni           | lun 1, mer 3, ven 5 feb            |
-| Si parte da       | `modulo/07-testing`                |
-| La soluzione è in | `completo`                         |
+| Si parte da       | `checkpoint/06-react`              |
+| La soluzione è in | `checkpoint/07-testing`            |
 
 ## Cosa trovi già nel progetto
 
@@ -53,4 +53,4 @@ Funzionalità: Archivio del blog
 
 ## E dopo?
 
-La branch `completo` contiene il blog finito, con i test: può fare da base per la project phase.
+Il checkpoint `checkpoint/07-testing` contiene il blog finito, con i test: può fare da base per la project phase.

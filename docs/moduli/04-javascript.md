@@ -6,8 +6,8 @@
 |-------------------|----------------------------------------------------------|
 | Docente           | Gaetano Romano                                           |
 | Lezioni           | lun 30 nov, mer 2 dic, ven 4 dic, mer 9 dic, ven 11 dic  |
-| Si parte da       | `modulo/04-javascript`                                   |
-| La soluzione è in | `modulo/05-nodejs`                                       |
+| Si parte da       | `checkpoint/03-database`                                 |
+| La soluzione è in | `checkpoint/04-javascript`                               |
 
 ## Cosa trovi già nel progetto
 
