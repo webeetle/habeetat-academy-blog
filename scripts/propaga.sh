@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Propaga le modifiche lungo la catena delle branch dei moduli:
-#   main → modulo/01-git-bash → modulo/02-html-css → … → completo
+# Propaga le modifiche lungo la catena dei checkpoint (checkpoint/NN = modulo NN fatto):
+#   main → checkpoint/01-git-bash → checkpoint/02-html-css → … → checkpoint/07-testing
 #
 # Uso:
 #   scripts/propaga.sh                      # parte da main
-#   scripts/propaga.sh modulo/03-database   # parte dalla branch indicata
+#   scripts/propaga.sh checkpoint/03-database   # parte dalla branch indicata
 #
 # Ogni branch viene unita (merge) nella successiva. Se c'è un conflitto lo script
 # si ferma: risolvilo, fai commit e rilancia lo script dalla branch indicata.
@@ -13,14 +13,13 @@ set -euo pipefail
 
 CATENA=(
   main
-  modulo/01-git-bash
-  modulo/02-html-css
-  modulo/03-database
-  modulo/04-javascript
-  modulo/05-nodejs
-  modulo/06-react
-  modulo/07-testing
-  completo
+  checkpoint/01-git-bash
+  checkpoint/02-html-css
+  checkpoint/03-database
+  checkpoint/04-javascript
+  checkpoint/05-nodejs
+  checkpoint/06-react
+  checkpoint/07-testing
 )
 
 partenza="${1:-main}"
