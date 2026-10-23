@@ -6,8 +6,8 @@
 |-------------------|---------------------------------------------------------|
 | Docente           | Davide Capriglione                                      |
 | Lezioni           | lun 18, mer 20, ven 22, lun 25, mer 27, ven 29 gen      |
-| Si parte da       | `modulo/06-react`                                       |
-| La soluzione è in | `modulo/07-testing`                                     |
+| Si parte da       | `checkpoint/05-nodejs`                                  |
+| La soluzione è in | `checkpoint/06-react`                                   |
 
 ## Cosa trovi già nel progetto
 
