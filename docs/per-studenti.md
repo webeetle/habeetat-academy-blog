@@ -2,18 +2,18 @@
 
 ## La regola da ricordare
 
-> La branch `modulo/NN-…` è il **punto di partenza** del modulo NN.
-> La **soluzione** del modulo NN è nella branch del modulo successivo.
+> La branch `checkpoint/NN-…` contiene il **modulo NN fatto**: è la soluzione ufficiale del modulo NN, insieme a tutti quelli prima.
+> Il modulo successivo parte da lì.
 
-Le branch `modulo/…` sono quelle ufficiali, preparate dai docenti. Tu lavori sempre su una **tua** branch, che chiamiamo `mio/NN-…`.
+Le branch `checkpoint/…` sono quelle ufficiali, preparate dai docenti. Tu lavori sempre su una **tua** branch, che chiamiamo `mio/NN-…`, creata dal checkpoint del modulo precedente (per il primo modulo, da `main`).
 
 ```
-main ── modulo/01-git-bash ── modulo/02-html-css ── modulo/03-database ── … ── completo
-              │                       │                      │
-              └ mio/01-git-bash       └ mio/02-html-css      └ mio/03-database    ← le tue branch
+main ─────────── checkpoint/01-git-bash ── checkpoint/02-html-css ── … ── checkpoint/07-testing
+  │                     │                         │
+  └ mio/01-git-bash     └ mio/02-html-css         └ mio/03-database    ← le tue branch
 ```
 
-Le branch vengono pubblicate una alla volta: quella di un modulo compare alla fine del modulo precedente.
+I checkpoint vengono pubblicati uno alla volta: quello di un modulo compare alla fine del modulo.
 
 ## La prima volta (modulo Git & Bash)
 
@@ -29,10 +29,12 @@ cd habeetat-academy-blog
 
 ```bash
 git status                          # 1. controlla di non avere modifiche in sospeso
-git fetch origin                    # 2. scarica le branch pubblicate dai docenti
-git switch modulo/04-javascript     # 3. vai al punto di partenza del modulo
-git switch -c mio/04-javascript     # 4. crea la tua branch e lavora qui
+git fetch origin                    # 2. scarica i checkpoint pubblicati dai docenti
+git switch checkpoint/03-database   # 3. vai al checkpoint del modulo precedente
+git switch -c mio/04-javascript     # 4. crea la tua branch per il nuovo modulo e lavora qui
 ```
+
+Per il primo modulo, Git & Bash, il punto 3 è `git switch main`.
 
 Poi leggi la scheda del modulo in [docs/moduli](moduli).
 
@@ -56,12 +58,12 @@ git commit -m "Lavoro in corso"
 
 ### Non ho finito il modulo precedente: ho perso il mio lavoro?
 
-No. Resta nella tua branch e puoi riaprirla quando vuoi con `git switch mio/03-database`. Per il nuovo modulo riparti dalla branch ufficiale, come il resto della classe.
+No. Resta nella tua branch e puoi riaprirla quando vuoi con `git switch mio/03-database`. Per il nuovo modulo riparti dal checkpoint ufficiale, come il resto della classe.
 
 ### Voglio confrontare il mio lavoro con la soluzione
 
 ```bash
-git diff mio/04-javascript modulo/05-nodejs -- frontend/
+git diff mio/04-javascript checkpoint/04-javascript -- frontend/
 ```
 
 Mostra le differenze tra il tuo lavoro del modulo JavaScript e la soluzione ufficiale, solo nella cartella `frontend/`.
@@ -75,31 +77,31 @@ git switch mio/04-javascript
 git switch -c mio/05-nodejs
 ```
 
-Il docente del nuovo modulo potrebbe però aver preparato dei file di partenza. Per copiarli dalla branch ufficiale (ad esempio la cartella `backend/`):
+Il docente del nuovo modulo potrebbe però aver preparato dei file di partenza, che trovi nel checkpoint del modulo precedente. Per copiarli (ad esempio la cartella `backend/`):
 
 ```bash
-git restore --source modulo/05-nodejs backend/
+git restore --source checkpoint/04-javascript backend/
 ```
 
-Se qualcosa non torna, riparti dalla branch ufficiale: è fatta apposta.
+Se qualcosa non torna, riparti dal checkpoint ufficiale: è fatto apposta.
 
-### Il docente ha corretto un errore in una branch che avevo già scaricato
+### Il docente ha corretto un errore in un checkpoint che avevo già scaricato
 
 ```bash
-git switch modulo/04-javascript
+git switch checkpoint/03-database
 git pull
 ```
 
-Le branch ufficiali vengono solo aggiornate, mai riscritte: `git pull` funziona sempre. Per portare la correzione anche nella tua branch:
+I checkpoint vengono solo aggiornati, mai riscritti: `git pull` funziona sempre. Per portare la correzione anche nella tua branch:
 
 ```bash
 git switch mio/04-javascript
-git merge modulo/04-javascript
+git merge checkpoint/03-database
 ```
 
 ### Oggi Git proprio non va
 
-Su GitHub scegli la branch dal menu a tendina in alto a sinistra, poi *Code → Download ZIP*. Hai il punto di partenza anche senza Git. Chiedi aiuto al docente appena puoi.
+Su GitHub scegli il checkpoint dal menu a tendina delle branch, in alto a sinistra, poi *Code → Download ZIP*. Hai il punto di partenza anche senza Git. Chiedi aiuto al docente appena puoi.
 
 ## Strumenti
 
