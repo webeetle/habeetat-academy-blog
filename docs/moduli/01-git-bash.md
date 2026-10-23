@@ -6,8 +6,8 @@
 |-------------------|-------------------------------------|
 | Docente           | Maico Orazio                        |
 | Lezioni           | mer 4 nov (2 h), ven 6 nov (4 h)    |
-| Si parte da       | `modulo/01-git-bash`                |
-| La soluzione è in | `modulo/02-html-css`                |
+| Si parte da       | `main`                              |
+| La soluzione è in | `checkpoint/01-git-bash`            |
 
 ## Cosa trovi già nel progetto
 
@@ -24,7 +24,7 @@ Preparare la struttura del progetto **usando solo il terminale**, e salvarla con
 
 - [ ] Configura Git (`user.name`, `user.email`) e clona il repository.
 - [ ] Esplora il progetto dal terminale: `pwd`, `ls -la`, `cd`, `cat README.md`, `find frontend -type f`.
-- [ ] Spostati sulla branch del modulo e crea la tua: `git switch modulo/01-git-bash`, poi `git switch -c mio/01-git-bash`.
+- [ ] Crea la tua branch partendo da `main`: `git switch main`, poi `git switch -c mio/01-git-bash`.
 - [ ] Crea con `mkdir` e `touch` la struttura delle pagine:
   ```
   frontend/
