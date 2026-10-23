@@ -6,8 +6,8 @@
 |-------------------|--------------------------------------------------------------|
 | Docente           | Rosario Esposito                                             |
 | Lezioni           | lun 16, mer 18, ven 20, lun 23, mer 25, ven 27 nov           |
-| Si parte da       | `modulo/03-database`                                         |
-| La soluzione è in | `modulo/04-javascript`                                       |
+| Si parte da       | `checkpoint/02-html-css`                                     |
+| La soluzione è in | `checkpoint/03-database`                                     |
 
 ## Cosa trovi già nel progetto
 

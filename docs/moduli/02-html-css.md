@@ -6,8 +6,8 @@
 |-------------------|----------------------------------------------------|
 | Docente           | Sergio Figliuolo                                   |
 | Lezioni           | lun 9 nov (2 h), mer 11 nov (2 h), ven 13 nov (4 h) |
-| Si parte da       | `modulo/02-html-css`                               |
-| La soluzione è in | `modulo/03-database`                               |
+| Si parte da       | `checkpoint/01-git-bash`                           |
+| La soluzione è in | `checkpoint/02-html-css`                           |
 | Schermate         | [Home](../design/schermate/01-home.jpg), [Articolo](../design/schermate/02-articolo.jpg); bonus: [Gestione post](../design/schermate/04-gestione-post.jpg), [Editor](../design/schermate/03-nuovo-articolo.jpg) |
 
 ## Cosa trovi già nel progetto
