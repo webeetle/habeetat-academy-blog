@@ -6,8 +6,8 @@
 |-------------------|-------------------------------------------------------------------|
 | Docente           | Angelo Capozzi                                                    |
 | Lezioni           | lun 14, mer 16, ven 18 dic · lun 11, mer 13, ven 15 gen           |
-| Si parte da       | `modulo/05-nodejs`                                                |
-| La soluzione è in | `modulo/06-react`                                                 |
+| Si parte da       | `checkpoint/04-javascript`                                        |
+| La soluzione è in | `checkpoint/05-nodejs`                                            |
 
 ## Cosa trovi già nel progetto
 
